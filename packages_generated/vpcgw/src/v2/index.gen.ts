@@ -21,6 +21,7 @@ export type {
   Gateway,
   GatewayNetwork,
   GatewayNetworkStatus,
+  GatewayRoutingType,
   GatewayStatus,
   GatewayType,
   GetGatewayNetworkRequest,
