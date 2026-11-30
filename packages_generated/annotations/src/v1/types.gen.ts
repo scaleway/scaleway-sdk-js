@@ -215,58 +215,6 @@ export type CreateValueRequest = {
 }
 
 
-export type DeleteAllBindingsMatchingSRNRequest = {
-  /**
-   * SRN of the resource for which all bindings should be deleted.
-   */
-  targetSrn: string
-  /**
-   * ID of the organization.
-   */
-  organizationId?: string | null
-}
-
-
-export interface DeleteAllBindingsMatchingSRNResponse {
-  /**
-   * Total number of bindings deleted.
-   */
-  totalDeleted: number
-}
-
-
-export type DeleteAllBindingsMatchingValueRequest = {
-  /**
-   * ID of the value for which all bindings should be deleted.
-   */
-  valueId: string
-}
-
-
-export interface DeleteAllBindingsMatchingValueResponse {
-  /**
-   * Total number of bindings deleted.
-   */
-  totalDeleted: number
-}
-
-
-export type DeleteAllValuesMatchingKeyRequest = {
-  /**
-   * ID of the key for which to delete all values.
-   */
-  keyId: string
-}
-
-
-export interface DeleteAllValuesMatchingKeyResponse {
-  /**
-   * Total number of values deleted.
-   */
-  totalDeleted: number
-}
-
-
 export type DeleteBindingRequest = {
   /**
    * ID of the binding to delete.
