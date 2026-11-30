@@ -91,6 +91,7 @@ export type {
   PublicCatalogProductPropertiesServerlessJobsCPUType,
   PublicCatalogProductPropertiesServerlessJobsMemoryType,
   PublicCatalogProductPropertiesServerlessSqlDatabase,
+  PublicCatalogProductPropertiesSupportPlan,
   PublicCatalogProductStatus,
   PublicCatalogProductUnitOfMeasure,
   PublicCatalogProductUnitOfMeasureCountableUnit,
