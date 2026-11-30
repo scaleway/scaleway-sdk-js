@@ -2,6 +2,7 @@
 // If you have any remark or suggestion do not hesitate to open an issue.
 import type {
   GatewayNetworkStatus,
+  GatewayRoutingType,
   GatewayStatus,
   ListGatewayNetworksRequestOrderBy,
   ListGatewaysRequestOrderBy,
@@ -19,6 +20,13 @@ export const GATEWAY_NETWORK_STATUSES: GatewayNetworkStatus[] = [
   'configuring',
   'ready',
   'detaching',
+]
+
+/** Lists all values of the enum {@link GatewayRoutingType}. */
+export const GATEWAY_ROUTING_TYPES: GatewayRoutingType[] = [
+  'unknown_routing_type',
+  'local',
+  'vpc',
 ]
 
 /** Lists all values of the enum {@link GatewayStatus}. */
