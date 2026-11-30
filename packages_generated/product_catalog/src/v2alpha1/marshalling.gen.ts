@@ -68,6 +68,7 @@ import type {
   PublicCatalogProductPropertiesServerlessFunctions,
   PublicCatalogProductPropertiesServerlessJobs,
   PublicCatalogProductPropertiesServerlessSqlDatabase,
+  PublicCatalogProductPropertiesSupportPlan,
   PublicCatalogProductEnvironmentalImpactEstimation,
   PublicCatalogProductLocality,
   PublicCatalogProductPrice,
@@ -891,6 +892,17 @@ const unmarshalPublicCatalogProductPropertiesServerlessSqlDatabase = (data: unkn
   } as PublicCatalogProductPropertiesServerlessSqlDatabase
 }
 
+const unmarshalPublicCatalogProductPropertiesSupportPlan = (data: unknown): PublicCatalogProductPropertiesSupportPlan => {
+  if (!isJSONObject(data)) {
+    throw new TypeError(
+      `Unmarshalling the type 'PublicCatalogProductPropertiesSupportPlan' failed as data isn't a dictionary.`,
+    )
+  }
+
+  return {
+  } as PublicCatalogProductPropertiesSupportPlan
+}
+
 const unmarshalPublicCatalogProductEnvironmentalImpactEstimation = (data: unknown): PublicCatalogProductEnvironmentalImpactEstimation => {
   if (!isJSONObject(data)) {
     throw new TypeError(
@@ -965,6 +977,7 @@ const unmarshalPublicCatalogProductProperties = (data: unknown): PublicCatalogPr
     serverlessFunctions: data.serverless_functions ? unmarshalPublicCatalogProductPropertiesServerlessFunctions(data.serverless_functions) : null,
     serverlessJobs: data.serverless_jobs ? unmarshalPublicCatalogProductPropertiesServerlessJobs(data.serverless_jobs) : null,
     serverlessSqlDatabase: data.serverless_sql_database ? unmarshalPublicCatalogProductPropertiesServerlessSqlDatabase(data.serverless_sql_database) : null,
+    supportPlan: data.support_plan ? unmarshalPublicCatalogProductPropertiesSupportPlan(data.support_plan) : null,
   } as PublicCatalogProductProperties
 }
 
