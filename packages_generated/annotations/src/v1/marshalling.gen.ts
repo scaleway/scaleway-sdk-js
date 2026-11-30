@@ -9,9 +9,6 @@ import type {
   Binding,
   Key,
   Value,
-  DeleteAllBindingsMatchingSRNResponse,
-  DeleteAllBindingsMatchingValueResponse,
-  DeleteAllValuesMatchingKeyResponse,
   ListAllKeysAndValuesResponseValue,
   ListAllKeysAndValuesResponseKey,
   ListAllKeysAndValuesResponse,
@@ -104,42 +101,6 @@ export const unmarshalValue = (data: unknown): Value => {
     srn: data.srn,
     updatedAt: unmarshalDate(data.updated_at) ?? null,
   } as Value
-}
-
-export const unmarshalDeleteAllBindingsMatchingSRNResponse = (data: unknown): DeleteAllBindingsMatchingSRNResponse => {
-  if (!isJSONObject(data)) {
-    throw new TypeError(
-      `Unmarshalling the type 'DeleteAllBindingsMatchingSRNResponse' failed as data isn't a dictionary.`,
-    )
-  }
-
-  return {
-    totalDeleted: data.total_deleted,
-  } as DeleteAllBindingsMatchingSRNResponse
-}
-
-export const unmarshalDeleteAllBindingsMatchingValueResponse = (data: unknown): DeleteAllBindingsMatchingValueResponse => {
-  if (!isJSONObject(data)) {
-    throw new TypeError(
-      `Unmarshalling the type 'DeleteAllBindingsMatchingValueResponse' failed as data isn't a dictionary.`,
-    )
-  }
-
-  return {
-    totalDeleted: data.total_deleted,
-  } as DeleteAllBindingsMatchingValueResponse
-}
-
-export const unmarshalDeleteAllValuesMatchingKeyResponse = (data: unknown): DeleteAllValuesMatchingKeyResponse => {
-  if (!isJSONObject(data)) {
-    throw new TypeError(
-      `Unmarshalling the type 'DeleteAllValuesMatchingKeyResponse' failed as data isn't a dictionary.`,
-    )
-  }
-
-  return {
-    totalDeleted: data.total_deleted,
-  } as DeleteAllValuesMatchingKeyResponse
 }
 
 const unmarshalListAllKeysAndValuesResponseValue = (data: unknown): ListAllKeysAndValuesResponseValue => {
