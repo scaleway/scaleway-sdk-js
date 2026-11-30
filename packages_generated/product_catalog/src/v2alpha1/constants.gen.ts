@@ -48,6 +48,7 @@ export const LIST_PUBLIC_CATALOG_PRODUCTS_REQUEST_PRODUCT_TYPES: ListPublicCatal
   'file_storage',
   'serverless_sql_database',
   'cockpit',
+  'support_plan',
 ]
 
 /** Lists all values of the enum {@link ListPublicCatalogProductsRequestStatus}. */
