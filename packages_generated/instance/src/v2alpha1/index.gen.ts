@@ -115,6 +115,7 @@ export type {
   ServerFilesystemStatus,
   ServerIP,
   ServerIPStatus,
+  ServerMaintenanceInfo,
   ServerPrivateNetworkInterface,
   ServerPrivateNetworkInterfaceStatus,
   ServerPublicNetworkInterface,
