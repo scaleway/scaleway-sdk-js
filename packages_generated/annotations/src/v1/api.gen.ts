@@ -16,9 +16,6 @@ import {
   marshalCreateBindingRequest,
   marshalCreateKeyRequest,
   marshalCreateValueRequest,
-  unmarshalDeleteAllBindingsMatchingSRNResponse,
-  unmarshalDeleteAllBindingsMatchingValueResponse,
-  unmarshalDeleteAllValuesMatchingKeyResponse,
   unmarshalKey,
   unmarshalListAllKeysAndValuesResponse,
   unmarshalListBindingsResponse,
@@ -33,12 +30,6 @@ import type {
   CreateBindingRequest,
   CreateKeyRequest,
   CreateValueRequest,
-  DeleteAllBindingsMatchingSRNRequest,
-  DeleteAllBindingsMatchingSRNResponse,
-  DeleteAllBindingsMatchingValueRequest,
-  DeleteAllBindingsMatchingValueResponse,
-  DeleteAllValuesMatchingKeyRequest,
-  DeleteAllValuesMatchingKeyResponse,
   DeleteBindingRequest,
   DeleteKeyRequest,
   DeleteValueRequest,
@@ -266,27 +257,6 @@ export class API extends ParentAPI {
 
   
   /**
-   * (Deprecated) Delete ALL values associated with a key. Fails if any of these values are currently bound to any resource.. (Deprecated) Delete ALL values associated with a key. Fails if any of these values are currently bound to any resource.
-   *
-   * @deprecated
-   * @param request - The request {@link DeleteAllValuesMatchingKeyRequest}
-   * @returns A Promise of DeleteAllValuesMatchingKeyResponse
-   */
-  deleteAllValuesMatchingKey = (request: Readonly<DeleteAllValuesMatchingKeyRequest>, options?: RequestOptions) =>
-    this.client.fetch<DeleteAllValuesMatchingKeyResponse>(
-      {
-        method: 'DELETE',
-        path: `/annotations/v1/values/delete-all-matching-key`,
-        urlParams: urlParams(
-          ['key_id', request.keyId],
-        ),
-        signal: options?.signal,
-      },
-      unmarshalDeleteAllValuesMatchingKeyResponse,
-    )
-
-  
-  /**
    * List all keys and values for an organization, sorted alphabetically by key name and value name.. List all keys and values for an organization, sorted alphabetically by key name and value name.
    *
    * @param request - The request {@link ListAllKeysAndValuesRequest}
@@ -366,49 +336,6 @@ export class API extends ParentAPI {
         path: `/annotations/v1/bindings/${validatePathParam('bindingId', request.bindingId)}`,
         signal: options?.signal,
       },
-    )
-
-  
-  /**
-   * (Deprecated) Delete ALL bindings associated with a value.. (Deprecated) Delete ALL bindings associated with a value.
-   *
-   * @deprecated
-   * @param request - The request {@link DeleteAllBindingsMatchingValueRequest}
-   * @returns A Promise of DeleteAllBindingsMatchingValueResponse
-   */
-  deleteAllBindingsMatchingValue = (request: Readonly<DeleteAllBindingsMatchingValueRequest>, options?: RequestOptions) =>
-    this.client.fetch<DeleteAllBindingsMatchingValueResponse>(
-      {
-        method: 'DELETE',
-        path: `/annotations/v1/bindings/delete-all-matching-value`,
-        urlParams: urlParams(
-          ['value_id', request.valueId],
-        ),
-        signal: options?.signal,
-      },
-      unmarshalDeleteAllBindingsMatchingValueResponse,
-    )
-
-  
-  /**
-   * (Deprecated) Delete ALL bindings associated with a Scaleway Resource Name.. (Deprecated) Delete ALL bindings associated with a Scaleway Resource Name.
-   *
-   * @deprecated
-   * @param request - The request {@link DeleteAllBindingsMatchingSRNRequest}
-   * @returns A Promise of DeleteAllBindingsMatchingSRNResponse
-   */
-  deleteAllBindingsMatchingSRN = (request: Readonly<DeleteAllBindingsMatchingSRNRequest>, options?: RequestOptions) =>
-    this.client.fetch<DeleteAllBindingsMatchingSRNResponse>(
-      {
-        method: 'DELETE',
-        path: `/annotations/v1/bindings/delete-all-matching-srn`,
-        urlParams: urlParams(
-          ['organization_id', request.organizationId ?? this.client.settings.defaultOrganizationId],
-          ['target_srn', request.targetSrn],
-        ),
-        signal: options?.signal,
-      },
-      unmarshalDeleteAllBindingsMatchingSRNResponse,
     )
 
   

@@ -1595,7 +1595,7 @@ export type DeleteLbRequest = {
    */
   lbId: string
   /**
-   * Defines whether the Load Balancer's flexible IP should be deleted. Set to true to release the flexible IP, or false to keep it available in your account for future Load Balancers.
+   * Defines whether the Load Balancer's flexible IP should be deleted. Set to true to release the flexible IP, or false to keep it available in your account for future Load Balancers. This flag only works for Flexible IPs; IPAM IPs are only detached regardless.
    */
   releaseIp: boolean
   /**
@@ -3168,7 +3168,7 @@ export type ZonedApiDeleteLbRequest = {
    */
   lbId: string
   /**
-   * Defines whether the Load Balancer's flexible IP should be deleted. Set to true to release the flexible IP, or false to keep it available in your account for future Load Balancers.
+   * Defines whether the Load Balancer's flexible IP should be deleted. Set to true to release the flexible IP, or false to keep it available in your account for future Load Balancers. This flag only works for Flexible IPs; IPAM IPs are only detached regardless.
    */
   releaseIp: boolean
   /**

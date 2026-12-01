@@ -11,6 +11,11 @@ export type GatewayNetworkStatus =
   | 'ready'
   | 'detaching'
 
+export type GatewayRoutingType =
+  | 'unknown_routing_type'
+  | 'local'
+  | 'vpc'
+
 export type GatewayStatus =
   | 'unknown_status'
   | 'stopped'
@@ -256,6 +261,10 @@ export interface Gateway {
    */
   bastionAllowedIps: string[]
   /**
+   * Routing method from resources in the VPC to the gateway.
+   */
+  routingType: GatewayRoutingType
+  /**
    * Zone of the gateway.
    */
   zone: ScwZone
@@ -415,6 +424,10 @@ export type CreateGatewayRequest = {
    * Port of the SSH bastion.
    */
   bastionPort?: number | null
+  /**
+   * Routing method from resources in the VPC to the gateway.
+   */
+  routingType?: GatewayRoutingType | null
 }
 
 
