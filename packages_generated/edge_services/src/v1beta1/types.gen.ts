@@ -455,7 +455,7 @@ export interface DNSStage {
    */
   backendStageId?: string | null
   /**
-   * Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work).
+   * Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above.
    */
   wildcardDomain: boolean
   /**
@@ -1031,7 +1031,7 @@ export type CreateDNSStageRequest = {
    */
   backendStageId?: string | null
   /**
-   * Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work).
+   * Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above.
    */
   wildcardDomain?: boolean | null
   /**
@@ -2013,7 +2013,7 @@ export type UpdateDNSStageRequest = {
    */
   backendStageId?: string | null
   /**
-   * Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work).
+   * Support of wildcard (subdomains) for the given domain (a wildcard certificate is required to make it work). Requires a Professional plan or above.
    */
   wildcardDomain?: boolean | null
   /**
