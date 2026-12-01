@@ -42,6 +42,7 @@ import type {
   ResourceCounts,
   ServerIP,
   ServerFilesystem,
+  ServerMaintenanceInfo,
   ServerPrivateNetworkInterface,
   ServerPublicNetworkInterface,
   ServerRDPPassword,
@@ -771,6 +772,19 @@ const unmarshalServerFilesystem = (data: unknown): ServerFilesystem => {
   } as ServerFilesystem
 }
 
+const unmarshalServerMaintenanceInfo = (data: unknown): ServerMaintenanceInfo => {
+  if (!isJSONObject(data)) {
+    throw new TypeError(
+      `Unmarshalling the type 'ServerMaintenanceInfo' failed as data isn't a dictionary.`,
+    )
+  }
+
+  return {
+    description: data.description,
+    plannedStartAt: unmarshalDate(data.planned_start_at) ?? null,
+  } as ServerMaintenanceInfo
+}
+
 const unmarshalServerPrivateNetworkInterface = (data: unknown): ServerPrivateNetworkInterface => {
   if (!isJSONObject(data)) {
     throw new TypeError(
@@ -857,6 +871,7 @@ export const unmarshalServer = (data: unknown): Server => {
     dedicatedPoolId: data.dedicated_pool_id ?? null,
     filesystems: unmarshalArrayOfObject(data.filesystems, unmarshalServerFilesystem),
     id: data.id,
+    maintenanceInfo: data.maintenance_info ? unmarshalServerMaintenanceInfo(data.maintenance_info) : null,
     name: data.name,
     placementGroupId: data.placement_group_id ?? null,
     privateNetworkInterfaces: unmarshalArrayOfObject(data.private_network_interfaces, unmarshalServerPrivateNetworkInterface),
