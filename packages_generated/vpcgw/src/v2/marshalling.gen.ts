@@ -98,6 +98,7 @@ export const unmarshalGateway = (data: unknown): Gateway => {
     name: data.name,
     organizationId: data.organization_id,
     projectId: data.project_id,
+    routingType: data.routing_type,
     smtpEnabled: data.smtp_enabled,
     srn: data.srn,
     status: data.status,
@@ -272,6 +273,7 @@ export const marshalCreateGatewayRequest = (
   ip_id: request.ipId,
   name: request.name || randomName('gw'),
   project_id: request.projectId ?? defaults.defaultProjectId,
+  routing_type: request.routingType,
   tags: request.tags,
   type: request.type,
 })
