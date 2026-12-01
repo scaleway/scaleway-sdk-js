@@ -538,6 +538,7 @@ const unmarshalProduct = (data: unknown): Product => {
   }
 
   return {
+    availableMetrics: data.available_metrics,
     displayName: data.display_name,
     familyName: data.family_name,
     name: data.name,
