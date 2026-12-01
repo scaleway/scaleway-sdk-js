@@ -30,6 +30,7 @@ export type ListPublicCatalogProductsRequestProductType =
   | 'file_storage'
   | 'serverless_sql_database'
   | 'cockpit'
+  | 'support_plan'
 
 export type ListPublicCatalogProductsRequestStatus =
   | 'unknown_status'
@@ -905,6 +906,10 @@ export interface PublicCatalogProductPropertiesServerlessSqlDatabase {
 }
 
 
+export interface PublicCatalogProductPropertiesSupportPlan {
+}
+
+
 export interface PublicCatalogProductEnvironmentalImpactEstimation {
   kgCo2Equivalent?: number | null
   m3WaterUsage?: number | null
@@ -955,150 +960,156 @@ export interface PublicCatalogProductProperties {
   /**
    * The properties of Dedibox products.
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   dedibox?: PublicCatalogProductPropertiesDedibox | null
   /**
    * The properties of Elastic Metal products.
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   elasticMetal?: PublicCatalogProductPropertiesElasticMetal | null
   /**
    * The properties of Apple Silicon products.
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   appleSilicon?: PublicCatalogProductPropertiesAppleSilicon | null
   /**
    * The properties of Instance products.
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   instance?: PublicCatalogProductPropertiesInstance | null
   /**
    * The properties of Block Storage products.
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   blockStorage?: PublicCatalogProductPropertiesBlockStorage | null
   /**
    * The properties of Object Storage products.
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   objectStorage?: PublicCatalogProductPropertiesObjectStorage | null
   /**
    * The properties of Managed Inference products.
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   managedInference?: PublicCatalogProductPropertiesManagedInference | null
   /**
    * The properties of Generative APIs products.
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   generativeApis?: PublicCatalogProductPropertiesGenerativeApis | null
   /**
    * The properties of Load Balancer products.
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   loadBalancer?: PublicCatalogProductPropertiesLoadBalancer | null
   /**
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   secretManager?: PublicCatalogProductPropertiesSecretManager | null
   /**
    * The properties of Managed Redis Database products.
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   managedRedisDatabase?: PublicCatalogProductPropertiesManagedRedisDatabase | null
   /**
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   keyManager?: PublicCatalogProductPropertiesKeyManager | null
   /**
    * The properties of Kubernetes products.
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   kubernetes?: PublicCatalogProductPropertiesKubernetes | null
   /**
    * The properties of Managed Relational Database products.
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   managedRelationalDatabase?: PublicCatalogProductPropertiesManagedRelationalDatabase | null
   /**
    * The properties of Serverless Functions products.
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   serverlessFunctions?: PublicCatalogProductPropertiesServerlessFunctions | null
   /**
    * The properties of Serverless Containers products.
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   serverlessContainers?: PublicCatalogProductPropertiesServerlessContainers | null
   /**
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   managedMongodb?: PublicCatalogProductPropertiesManagedMongoDB | null
   /**
    * The properties of Serverless Jobs products.
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   serverlessJobs?: PublicCatalogProductPropertiesServerlessJobs | null
   /**
    * The properties of Serverless SQL Database products.
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   serverlessSqlDatabase?: PublicCatalogProductPropertiesServerlessSqlDatabase | null
   /**
    * The properties of Apache Kafka products.
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   apacheKafka?: PublicCatalogProductPropertiesApacheKafka | null
   /**
    * The properties of OpenSearch DB products.
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   openSearch?: PublicCatalogProductPropertiesOpenSearch | null
   /**
    * The properties of Instance Local SSD Snapshot products.
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   instanceLocalSsdSnapshot?: PublicCatalogProductPropertiesInstanceLocalSSDSnapshot | null
   /**
    * The properties of Instance Local SSD Storage products.
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   instanceLocalSsdStorage?: PublicCatalogProductPropertiesInstanceLocalSSDStorage | null
   /**
    * The properties of File Storage products.
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   fileStorage?: PublicCatalogProductPropertiesFileStorage | null
   /**
    * The properties of Cockpit products.
    *
-   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit' could be set.
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
    */
   cockpit?: PublicCatalogProductPropertiesCockpit | null
+  /**
+   * The properties of Support Plan products.
+   *
+   * One-of ('properties'): at most one of 'dedibox', 'elasticMetal', 'appleSilicon', 'instance', 'blockStorage', 'objectStorage', 'managedInference', 'generativeApis', 'loadBalancer', 'secretManager', 'managedRedisDatabase', 'keyManager', 'kubernetes', 'managedRelationalDatabase', 'serverlessFunctions', 'serverlessContainers', 'managedMongodb', 'serverlessJobs', 'serverlessSqlDatabase', 'apacheKafka', 'openSearch', 'instanceLocalSsdSnapshot', 'instanceLocalSsdStorage', 'fileStorage', 'cockpit', 'supportPlan' could be set.
+   */
+  supportPlan?: PublicCatalogProductPropertiesSupportPlan | null
 }
 
 
