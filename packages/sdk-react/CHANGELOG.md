@@ -1,5 +1,58 @@
 # Change Log
 
+## 0.22.4
+
+### Patch Changes
+
+- Updated dependencies:
+  - @scaleway/sdk-account@2.18.2
+  - @scaleway/sdk-annotations@1.15.0
+  - @scaleway/sdk-applesilicon@2.21.2
+  - @scaleway/sdk-audit-trail@2.36.0
+  - @scaleway/sdk-autoscaling@2.19.2
+  - @scaleway/sdk-baremetal@2.20.2
+  - @scaleway/sdk-billing@2.23.2
+  - @scaleway/sdk-block@2.23.2
+  - @scaleway/sdk-cockpit@2.18.2
+  - @scaleway/sdk-container@2.24.0
+  - @scaleway/sdk-datalab@1.17.2
+  - @scaleway/sdk-datawarehouse@2.25.1
+  - @scaleway/sdk-dedibox@2.23.2
+  - @scaleway/sdk-domain@2.22.0
+  - @scaleway/sdk-edge-services@2.29.2
+  - @scaleway/sdk-environmental-footprint@2.24.2
+  - @scaleway/sdk-file@2.21.2
+  - @scaleway/sdk-flexibleip@2.18.2
+  - @scaleway/sdk-function@2.20.2
+  - @scaleway/sdk-iam@2.23.2
+  - @scaleway/sdk-inference@2.24.0
+  - @scaleway/sdk-instance@2.30.0
+  - @scaleway/sdk-interlink@2.19.2
+  - @scaleway/sdk-iot@2.19.0
+  - @scaleway/sdk-ipam@2.23.0
+  - @scaleway/sdk-jobs@2.20.2
+  - @scaleway/sdk-k8s@2.31.2
+  - @scaleway/sdk-kafka@2.21.0
+  - @scaleway/sdk-key-manager@2.24.2
+  - @scaleway/sdk-lb@2.21.2
+  - @scaleway/sdk-marketplace@2.15.2
+  - @scaleway/sdk-mnq@2.18.2
+  - @scaleway/sdk-mongodb@2.24.2
+  - @scaleway/sdk-partner@1.16.2
+  - @scaleway/sdk-product-catalog@2.34.2
+  - @scaleway/sdk-qaas@2.18.2
+  - @scaleway/sdk-rdb@2.22.2
+  - @scaleway/sdk-redis@2.19.2
+  - @scaleway/sdk-registry@2.19.0
+  - @scaleway/sdk-s2s-vpn@2.23.2
+  - @scaleway/sdk-searchdb@1.20.2
+  - @scaleway/sdk-secret@2.19.2
+  - @scaleway/sdk-serverless-sqldb@2.20.2
+  - @scaleway/sdk-tem@2.18.2
+  - @scaleway/sdk-vpc@2.23.2
+  - @scaleway/sdk-vpcgw@2.20.2
+  - @scaleway/sdk-webhosting@2.26.0
+
 ## 0.22.3
 
 ### Patch Changes

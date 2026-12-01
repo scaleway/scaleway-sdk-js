@@ -1,5 +1,12 @@
 # Change Log
 
+## 2.9.8
+
+### Patch Changes
+
+- Updated dependencies:
+  - @scaleway/sdk-client@2.19.0
+
 ## 2.9.7
 
 ### Patch Changes

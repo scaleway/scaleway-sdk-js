@@ -1,5 +1,12 @@
 # Change Log
 
+## 1.17.2
+
+### Patch Changes
+
+- Updated dependencies:
+  - @scaleway/sdk-std@2.9.8
+
 ## 1.17.1
 
 ### Patch Changes
