@@ -1128,6 +1128,12 @@ export interface ServerFilesystem {
 }
 
 
+export interface ServerMaintenanceInfo {
+  description: string
+  plannedStartAt?: Date | null
+}
+
+
 export interface ServerPrivateNetworkInterface {
   id: string
   privateNetworkId: string
@@ -2727,6 +2733,10 @@ export interface Server {
    * Runtime information of this server, only available only when it is running.
    */
   runtimeInfo?: ServerRuntimeInfo | null
+  /**
+   * Maintenance information of this server, only available when there is a planned maintenance on this server.
+   */
+  maintenanceInfo?: ServerMaintenanceInfo | null
 }
 
 
