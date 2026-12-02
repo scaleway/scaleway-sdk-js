@@ -23,6 +23,7 @@ import type {
   RuleHttpMatchHostFilterHostFilterType,
   RuleHttpMatchMethodFilter,
   RuleHttpMatchPathFilterPathFilterType,
+  ScalewayLbBackendConfigHealthCheckMode,
   SearchBackendStagesRequestOrderBy,
   SearchRouteRulesRequestOrderBy,
   SearchWafStagesRequestOrderBy,
@@ -222,6 +223,13 @@ export const RULE_HTTP_MATCH_METHOD_FILTERS: RuleHttpMatchMethodFilter[] = [
 export const RULE_HTTP_MATCH_PATH_FILTER_PATH_FILTER_TYPES: RuleHttpMatchPathFilterPathFilterType[] = [
   'unknown_path_filter',
   'regex',
+]
+
+/** Lists all values of the enum {@link ScalewayLbBackendConfigHealthCheckMode}. */
+export const SCALEWAY_LB_BACKEND_CONFIG_HEALTH_CHECK_MODES: ScalewayLbBackendConfigHealthCheckMode[] = [
+  'unknown_healthcheck',
+  'tcp',
+  'http',
 ]
 
 /** Lists all values of the enum {@link SearchBackendStagesRequestOrderBy}. */

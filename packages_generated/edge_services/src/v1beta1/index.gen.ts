@@ -115,6 +115,7 @@ export type {
   RuleHttpMatchPathFilterPathFilterType,
   ScalewayLb,
   ScalewayLbBackendConfig,
+  ScalewayLbBackendConfigHealthCheckMode,
   ScalewayS3BackendConfig,
   ScalewayServerlessContainerBackendConfig,
   ScalewayServerlessFunctionBackendConfig,

@@ -152,6 +152,11 @@ export type RuleHttpMatchPathFilterPathFilterType =
   | 'unknown_path_filter'
   | 'regex'
 
+export type ScalewayLbBackendConfigHealthCheckMode =
+  | 'unknown_healthcheck'
+  | 'tcp'
+  | 'http'
+
 export type SearchBackendStagesRequestOrderBy =
   | 'created_at_asc'
   | 'created_at_desc'
@@ -227,6 +232,10 @@ export interface ScalewayLbBackendConfig {
    * Load Balancer information.
    */
   lbs: ScalewayLb[]
+  /**
+   * Health check mode used to probe the Load Balancer to determine whether it is reachable (`tcp` or `http`). By default (`tcp`), health checks establish a TCP connection to the Load Balancer. In `http` mode, health checks send an HTTP request to the Load Balancer.
+   */
+  healthCheckMode: ScalewayLbBackendConfigHealthCheckMode
 }
 
 

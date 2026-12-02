@@ -113,6 +113,7 @@ const unmarshalScalewayLbBackendConfig = (data: unknown): ScalewayLbBackendConfi
   }
 
   return {
+    healthCheckMode: data.health_check_mode,
     lbs: unmarshalArrayOfObject(data.lbs, unmarshalScalewayLb),
   } as ScalewayLbBackendConfig
 }
@@ -943,6 +944,7 @@ const marshalScalewayLbBackendConfig = (
   request: ScalewayLbBackendConfig,
   defaults: DefaultValues,
 ): Record<string, unknown> => ({
+  health_check_mode: request.healthCheckMode,
   lbs:  request.lbs.map(elt => marshalScalewayLb(elt, defaults)),
 })
 
