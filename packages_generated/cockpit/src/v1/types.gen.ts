@@ -515,11 +515,30 @@ export interface Plan {
 }
 
 
+/**
+ * Scaleway product that sends metrics and/or logs to Cockpit.
+ */
 export interface Product {
+  /**
+   * Name of the product.
+   */
   name: string
+  /**
+   * Display name of the product.
+   */
   displayName: string
+  /**
+   * Name of the family the product belongs to.
+   */
   familyName: string
+  /**
+   * List of resource types of the product in Mimir/Loki.
+   */
   resourceTypes: string[]
+  /**
+   * List of available_metrics for this product.
+   */
+  availableMetrics: string[]
 }
 
 
@@ -1019,8 +1038,17 @@ export interface ListPlansResponse {
 }
 
 
+/**
+ * Response returned when listing Scaleway products.
+ */
 export interface ListProductsResponse {
+  /**
+   * List of Scaleway products that send metrics and/or logs to Cockpit.
+   */
   productsList: Product[]
+  /**
+   * Total count of products matching the request.
+   */
   totalCount: number
 }
 
