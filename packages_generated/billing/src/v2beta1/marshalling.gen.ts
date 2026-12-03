@@ -223,6 +223,7 @@ const unmarshalInvoiceLine = (data: unknown): InvoiceLine => {
   return {
     billedQuantity: data.billed_quantity,
     categoryName: data.category_name,
+    externalIdentifier: data.external_identifier,
     id: data.id,
     invoiceId: data.invoice_id,
     organizationId: data.organization_id,
