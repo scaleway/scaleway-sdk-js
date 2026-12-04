@@ -71,7 +71,6 @@ export type PlacementGroupPolicyType =
   | 'unknown_policy_type'
   | 'low_latency'
   | 'max_availability'
-  | 'max_availability_enforced'
 
 export type PrivateNetworkInterfaceStatus =
   | 'unknown_status'
@@ -679,12 +678,7 @@ export interface PlacementGroup {
 
 With `low_latency`, the members are allocated as close to each other as possible.
 
-With `max_availability` or `max_availability_enforced`, the members are spread across different physical hosts to maximize availability.
-The difference between `max_availability` and `max_availability_enforced` is the behavior when the policy cannot be satisfied:
-
-- with `max_availability`, the member is allowed to start on a physical node that already holds another member;
-
-- with `max_availability_enforced`, the member will fail to start after a short amount of time.
+With `max_availability`, the members are spread across different physical hosts to maximize availability.
    */
   policyType: PlacementGroupPolicyType
   /**
