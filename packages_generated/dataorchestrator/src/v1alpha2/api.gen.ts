@@ -49,7 +49,7 @@ const jsonContentHeaders = {
 }
 
 /**
- * Managed DATA ORCHESTRATOR API.
+ * Data Orchestrator API.
 
 This API allows you to manage your Data Orchestrator.
  */
