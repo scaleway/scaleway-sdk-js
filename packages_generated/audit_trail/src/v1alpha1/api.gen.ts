@@ -642,7 +642,7 @@ export class API extends ParentAPI {
 
   
   /**
-   * Update a trail. Update the destination of the trail of a specified Organization. Set the `cockpit` destination to change the `target_project_id` to which Audit Trail events are pushed. An omitted or `null` `cockpit` clears the destination and disables forwarding.
+   * Update a trail. Update the trail of a specified Organization. Set the `cockpit` destination to change the `target_project_id` to which Audit Trail events are pushed. An omitted or `null` `cockpit` clears the destination and disables forwarding.
    *
    * @param request - The request {@link UpdateTrailRequest}
    * @returns A Promise of Trail
