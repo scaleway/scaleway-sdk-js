@@ -309,6 +309,10 @@ export interface InvoiceLine {
    */
   organizationName: string
   /**
+   * External identifier of the consumer for this line.
+   */
+  externalIdentifier: string
+  /**
    * Project ID of the line.
    */
   projectId: string
