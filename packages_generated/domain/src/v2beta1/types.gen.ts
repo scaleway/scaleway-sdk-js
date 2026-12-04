@@ -558,6 +558,14 @@ export interface Contact {
    */
   id: string
   /**
+   * The organization ID associated with the contact.
+   */
+  organizationId: string
+  /**
+   * The project ID associated with the contact.
+   */
+  projectId: string
+  /**
    * Legal form of the contact (individual, corporate, association, other).
    */
   legalForm: ContactLegalForm
