@@ -1,5 +1,22 @@
 # Change Log
 
+## 4.3.4
+
+### Patch Changes
+
+- Updated dependencies:
+  - @scaleway/sdk-annotations@1.16.0
+  - @scaleway/sdk-audit-trail@2.37.0
+  - @scaleway/sdk-billing@2.24.0
+  - @scaleway/sdk-cockpit@2.19.0
+  - @scaleway/sdk-dataorchestrator@1.2.0
+  - @scaleway/sdk-domain@2.23.0
+  - @scaleway/sdk-edge-services@2.30.0
+  - @scaleway/sdk-instance@2.31.0
+  - @scaleway/sdk-lb@2.22.0
+  - @scaleway/sdk-product-catalog@2.35.0
+  - @scaleway/sdk-vpcgw@2.21.0
+
 ## 4.3.3
 
 ### Patch Changes

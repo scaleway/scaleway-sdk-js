@@ -1,5 +1,105 @@
 # Change Log
 
+## 1.16.0
+
+### Minor Changes
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- Update generated APIs (#3845)
+
+- docs(annotations): improve documentation (#3289)
+
+- feat(partner): remove siren_number from CreateOrganization and Organization (#3530)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- Update generated APIs (#3745)
+
+- chore(packages): upgrade deps (#3157)
+
+- Update generated APIs (#3853)
+
+- chore(deps): update node.js to >=20.20.2 (#3339)
+
+- chore(deps): remove all unused deps (#3165)
+
+- chore(release): publish
+
+- feat: update generated APIs (#3600)
+
+- feat: update generated APIs (#3182)
+
+- chore(release): realign git versions with npm (#3356)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- Update generated APIs (#3863)
+
+- chore(release): publish
+
+- fix(sdk): missing git url inside package.json (#3179)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- feat(generation): improve ts metadata (#3242)
+
+- chore(release): publish
+
+- feat(annotations): add a min_len=1 validation rule on target_srn (#3703)
+
+- chore(deps): update vitest monorepo to v5 (#3673)
+
+- chore(annotations): make it public (#3107)
+
+- chore: remove post-generate updates (#3168)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- feat: update generated APIs (#3650)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- feat(cli): add new cli to manage sdk monorepo (#3186)
+
+- chore(release): publish
+
+- chore(deps): update dependency vite to v8.2.0 (#3205)
+
+- chore(release): publish
+
+- Update generated APIs (#3916)
+
+- chore(release): publish
+
+- chore: fix metadata.gen.ts for returnTypeNamespace (#3360)
+
+- build: migrate from vite to tsdown for library builds (#3616)
+
 ## 1.15.0
 
 ### Minor Changes

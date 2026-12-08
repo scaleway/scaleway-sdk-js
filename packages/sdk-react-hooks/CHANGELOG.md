@@ -1,5 +1,22 @@
 # Change Log
 
+## 0.26.1
+
+### Patch Changes
+
+- Updated dependencies:
+  - @scaleway/sdk-annotations@1.16.0
+  - @scaleway/sdk-audit-trail@2.37.0
+  - @scaleway/sdk-billing@2.24.0
+  - @scaleway/sdk-cockpit@2.19.0
+  - @scaleway/sdk-domain@2.23.0
+  - @scaleway/sdk-edge-services@2.30.0
+  - @scaleway/sdk-instance@2.31.0
+  - @scaleway/sdk-lb@2.22.0
+  - @scaleway/sdk-product-catalog@2.35.0
+  - @scaleway/sdk-react@0.22.5
+  - @scaleway/sdk-vpcgw@2.21.0
+
 ## 0.26.0
 
 ### Minor Changes
