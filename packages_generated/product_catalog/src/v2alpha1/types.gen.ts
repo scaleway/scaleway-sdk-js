@@ -71,6 +71,7 @@ export type PublicCatalogProductPropertiesGenerativeApisTask =
   | 'audio_transcription'
   | 'code'
   | 'ocr'
+  | 'decision'
 
 export type PublicCatalogProductPropertiesGenerativeApisTokenType =
   | 'unknown_token_type'
