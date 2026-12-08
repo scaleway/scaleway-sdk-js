@@ -66,6 +66,10 @@ import type {
   ServerlessFunctionsFunctionInfo,
   ServerlessFunctionsNamespaceInfo,
   ServerlessFunctionsTriggerInfo,
+  ServerlessJobsJobDefinitionInfo,
+  ServerlessJobsJobRunInfo,
+  ServerlessJobsSecretInfo,
+  ServerlessJobsTriggerInfo,
   VpcConnectorInfo,
   VpcGwGatewayInfo,
   VpcGwGatewayNetworkInfo,
@@ -910,6 +914,54 @@ const unmarshalServerlessFunctionsTriggerInfo = (data: unknown): ServerlessFunct
   } as ServerlessFunctionsTriggerInfo
 }
 
+const unmarshalServerlessJobsJobDefinitionInfo = (data: unknown): ServerlessJobsJobDefinitionInfo => {
+  if (!isJSONObject(data)) {
+    throw new TypeError(
+      `Unmarshalling the type 'ServerlessJobsJobDefinitionInfo' failed as data isn't a dictionary.`,
+    )
+  }
+
+  return {
+  } as ServerlessJobsJobDefinitionInfo
+}
+
+const unmarshalServerlessJobsJobRunInfo = (data: unknown): ServerlessJobsJobRunInfo => {
+  if (!isJSONObject(data)) {
+    throw new TypeError(
+      `Unmarshalling the type 'ServerlessJobsJobRunInfo' failed as data isn't a dictionary.`,
+    )
+  }
+
+  return {
+    jobDefinitionId: data.job_definition_id,
+  } as ServerlessJobsJobRunInfo
+}
+
+const unmarshalServerlessJobsSecretInfo = (data: unknown): ServerlessJobsSecretInfo => {
+  if (!isJSONObject(data)) {
+    throw new TypeError(
+      `Unmarshalling the type 'ServerlessJobsSecretInfo' failed as data isn't a dictionary.`,
+    )
+  }
+
+  return {
+    jobDefinitionId: data.job_definition_id,
+  } as ServerlessJobsSecretInfo
+}
+
+const unmarshalServerlessJobsTriggerInfo = (data: unknown): ServerlessJobsTriggerInfo => {
+  if (!isJSONObject(data)) {
+    throw new TypeError(
+      `Unmarshalling the type 'ServerlessJobsTriggerInfo' failed as data isn't a dictionary.`,
+    )
+  }
+
+  return {
+    jobDefinitionId: data.job_definition_id,
+    sourceType: data.source_type,
+  } as ServerlessJobsTriggerInfo
+}
+
 const unmarshalVpcConnectorInfo = (data: unknown): VpcConnectorInfo => {
   if (!isJSONObject(data)) {
     throw new TypeError(
@@ -1128,6 +1180,10 @@ export const unmarshalResource = (data: unknown): Resource => {
     serverlessFunctionsFunctionInfo: data.serverless_functions_function_info ? unmarshalServerlessFunctionsFunctionInfo(data.serverless_functions_function_info) : null,
     serverlessFunctionsNamespaceInfo: data.serverless_functions_namespace_info ? unmarshalServerlessFunctionsNamespaceInfo(data.serverless_functions_namespace_info) : null,
     serverlessFunctionsTriggerInfo: data.serverless_functions_trigger_info ? unmarshalServerlessFunctionsTriggerInfo(data.serverless_functions_trigger_info) : null,
+    serverlessJobsJobDefinitionInfo: data.serverless_jobs_job_definition_info ? unmarshalServerlessJobsJobDefinitionInfo(data.serverless_jobs_job_definition_info) : null,
+    serverlessJobsJobRunInfo: data.serverless_jobs_job_run_info ? unmarshalServerlessJobsJobRunInfo(data.serverless_jobs_job_run_info) : null,
+    serverlessJobsSecretInfo: data.serverless_jobs_secret_info ? unmarshalServerlessJobsSecretInfo(data.serverless_jobs_secret_info) : null,
+    serverlessJobsTriggerInfo: data.serverless_jobs_trigger_info ? unmarshalServerlessJobsTriggerInfo(data.serverless_jobs_trigger_info) : null,
     type: data.type,
     updatedAt: unmarshalDate(data.updated_at) ?? null,
     vpcConnectorInfo: data.vpc_connector_info ? unmarshalVpcConnectorInfo(data.vpc_connector_info) : null,
