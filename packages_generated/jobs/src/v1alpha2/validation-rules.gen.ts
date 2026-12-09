@@ -130,6 +130,9 @@ export const UpdateJobDefinitionRequest = {
   name: {
     pattern: /^[A-Za-z0-9-_]{3,50}$/,
   },
+  privateNetworkId: {
+    ignoreEmpty: true,
+  },
 }
 
 export const UpdateJobDefinitionRequestCronScheduleConfig = {
