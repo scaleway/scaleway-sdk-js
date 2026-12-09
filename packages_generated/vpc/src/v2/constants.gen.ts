@@ -85,6 +85,7 @@ export const ROUTE_TYPES: RouteType[] = [
   'custom',
   'interlink',
   's2s_vpn',
+  'pgwy_vpc',
 ]
 
 /** Lists all values of the enum {@link VPCConnectorStatus}. */
