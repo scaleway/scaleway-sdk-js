@@ -23,6 +23,7 @@ import type {
   RunStatus,
   ServerlessContainersTriggerInfoSourceType,
   ServerlessFunctionsTriggerInfoInputType,
+  ServerlessJobsTriggerInfoSourceType,
   SystemEventKind,
 } from './types.gen.js'
 
@@ -302,6 +303,10 @@ export const RESOURCE_TYPES: ResourceType[] = [
   'annotations_key',
   'annotations_value',
   'annotations_binding',
+  'serverless_jobs_job_definition',
+  'serverless_jobs_job_run',
+  'serverless_jobs_secret',
+  'serverless_jobs_trigger',
 ]
 
 /** Lists all values of the enum {@link RunStatus}. */
@@ -332,6 +337,12 @@ export const SERVERLESS_FUNCTIONS_TRIGGER_INFO_INPUT_TYPES: ServerlessFunctionsT
   'unknown_input_type',
   'scw_sqs',
   'scw_nats',
+]
+
+/** Lists all values of the enum {@link ServerlessJobsTriggerInfoSourceType}. */
+export const SERVERLESS_JOBS_TRIGGER_INFO_SOURCE_TYPES: ServerlessJobsTriggerInfoSourceType[] = [
+  'unknown_source_type',
+  'cron',
 ]
 
 /** Lists all values of the enum {@link SystemEventKind}. */
