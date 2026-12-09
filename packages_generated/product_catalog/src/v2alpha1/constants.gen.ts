@@ -99,6 +99,7 @@ export const PUBLIC_CATALOG_PRODUCT_PROPERTIES_GENERATIVE_APIS_TASKS: PublicCata
   'audio_transcription',
   'code',
   'ocr',
+  'decision',
 ]
 
 /** Lists all values of the enum {@link PublicCatalogProductPropertiesGenerativeApisTokenType}. */

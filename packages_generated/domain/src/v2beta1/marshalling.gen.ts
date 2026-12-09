@@ -19,6 +19,7 @@ import type {
   Host,
   SSLCertificate,
   Task,
+  CheckContactsCompatibilityResponseContactCheckFinding,
   CheckContactsCompatibilityResponseContactCheckResult,
   CheckContactsCompatibilityResponse,
   ClearDNSZoneRecordsResponse,
@@ -365,6 +366,22 @@ export const unmarshalTask = (data: unknown): Task => {
   } as Task
 }
 
+const unmarshalCheckContactsCompatibilityResponseContactCheckFinding = (data: unknown): CheckContactsCompatibilityResponseContactCheckFinding => {
+  if (!isJSONObject(data)) {
+    throw new TypeError(
+      `Unmarshalling the type 'CheckContactsCompatibilityResponseContactCheckFinding' failed as data isn't a dictionary.`,
+    )
+  }
+
+  return {
+    helpMessage: data.help_message,
+    missingField: data.missing_field,
+    rule: data.rule,
+    state: data.state,
+    tld: data.tld,
+  } as CheckContactsCompatibilityResponseContactCheckFinding
+}
+
 const unmarshalCheckContactsCompatibilityResponseContactCheckResult = (data: unknown): CheckContactsCompatibilityResponseContactCheckResult => {
   if (!isJSONObject(data)) {
     throw new TypeError(
@@ -375,6 +392,8 @@ const unmarshalCheckContactsCompatibilityResponseContactCheckResult = (data: unk
   return {
     compatible: data.compatible,
     errorMessage: data.error_message ?? null,
+    findings: unmarshalArrayOfObject(data.findings, unmarshalCheckContactsCompatibilityResponseContactCheckFinding),
+    state: data.state,
   } as CheckContactsCompatibilityResponseContactCheckResult
 }
 
@@ -862,7 +881,9 @@ const unmarshalContactRoles = (data: unknown): ContactRoles => {
   }
 
   return {
+    compatibilityStates: data.compatibility_states,
     contact: data.contact ? unmarshalContact(data.contact) : null,
+    domainsCount: data.domains_count,
     roles: unmarshalMapOfObject(data.roles, unmarshalContactRolesRoles),
   } as ContactRoles
 }
