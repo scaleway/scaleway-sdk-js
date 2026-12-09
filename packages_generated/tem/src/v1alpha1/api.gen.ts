@@ -11,7 +11,7 @@ import {
   toApiLocality,
 } from '@scaleway/sdk-client'
 import type { Zone as ScwZone, Region as ScwRegion, ServiceInfo, WaitForOptions, ApiLocality, RequestOptions,} from '@scaleway/sdk-client'
-import {DOMAIN_TRANSIENT_STATUSES as DOMAIN_TRANSIENT_STATUSES_TEM,EMAIL_TRANSIENT_STATUSES as EMAIL_TRANSIENT_STATUSES_TEM,} from './content.gen.js'
+import {DOMAIN_TRANSIENT_STATUSES as DOMAIN_TRANSIENT_STATUSES_TEM,EMAIL_TRANSIENT_STATUSES as EMAIL_TRANSIENT_STATUSES_TEM,POOL_TRANSIENT_STATUSES as POOL_TRANSIENT_STATUSES_TEM,WEBHOOK_EVENT_TRANSIENT_STATUSES as WEBHOOK_EVENT_TRANSIENT_STATUSES_TEM,} from './content.gen.js'
 import {
   marshalBulkCreateBlocklistsRequest,
   unmarshalBulkCreateBlocklistsResponse,
