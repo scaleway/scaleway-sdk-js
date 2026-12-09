@@ -216,6 +216,7 @@ resources.
    * List autoscaling group logs. List logs for a specified autoscaling group to view scaling events
 and activities.
    *
+   * @deprecated
    * @param request - The request {@link ListLogsRequest}
    * @returns A Promise of ListLogsResponse
    */

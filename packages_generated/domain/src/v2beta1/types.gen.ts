@@ -4,6 +4,12 @@ import type { Decimal, Money, ServiceInfo, Region as ScwRegion, ScwFile, TimeSer
 import type {LanguageCode as StdLanguageCode,} from '@scaleway/sdk-std'
 
 
+export type ContactCheckState =
+  | 'unknown_contact_check_state'
+  | 'compatible'
+  | 'missing_parameters'
+  | 'incompatible'
+
 export type ContactEmailStatus =
   | 'email_status_unknown'
   | 'validated'
@@ -170,6 +176,8 @@ export type ListContactsRequestOrderBy =
   | 'created_at_desc'
   | 'email_asc'
   | 'email_desc'
+  | 'domains_count_asc'
+  | 'domains_count_desc'
 
 export type ListContactsRequestRole =
   | 'unknown_role'
@@ -480,6 +488,30 @@ export interface TldOffer {
    * The price of the offer.
    */
   price?: Money | null
+}
+
+
+export interface CheckContactsCompatibilityResponseContactCheckFinding {
+  /**
+   * Name of the evaluated rule.
+   */
+  rule: string
+  /**
+   * TLD the rule applies to.
+   */
+  tld: string
+  /**
+   * State of the finding.
+   */
+  state: ContactCheckState
+  /**
+   * Name of the missing contact field (e.g. extension_it.pin).
+   */
+  missingField: string
+  /**
+   * Message helping the user fix the incompatibility or provide the missing information.
+   */
+  helpMessage: string
 }
 
 
@@ -853,8 +885,22 @@ export interface NewContact {
 
 
 export interface CheckContactsCompatibilityResponseContactCheckResult {
+  /**
+   * Indicates whether the contact is compatible with the domains or TLDs.
+   */
   compatible: boolean
+  /**
+   * Error message when the contact is not compatible. Superseded by state and findings.
+   */
   errorMessage?: string | null
+  /**
+   * State of the contact check (compatible, missing_parameters or incompatible).
+   */
+  state: ContactCheckState
+  /**
+   * Detailed findings of the check, one per evaluated rule.
+   */
+  findings: CheckContactsCompatibilityResponseContactCheckFinding[]
 }
 
 
@@ -935,6 +981,14 @@ export interface ContactRoles {
    * Map of domain names to the contact's roles on each domain.
    */
   roles: Record<string, ContactRolesRoles>
+  /**
+   * Number of domains the contact is linked to.
+   */
+  domainsCount: number
+  /**
+   * Map of the request compatibility_domains to the contact's compatibility state for each domain, evaluated as the compatibility_role.
+   */
+  compatibilityStates: Record<string, ContactCheckState>
 }
 
 
@@ -2205,6 +2259,14 @@ export type RegistrarApiListContactsRequest = {
    * Fuzzy search in firstname, lastname, email, and company_name.
    */
   search?: string | null
+  /**
+   * Reference domains to evaluate each listed contact against. Does not filter the list.
+   */
+  compatibilityDomains?: string[] | null
+  /**
+   * Role the listed contacts are evaluated as, only meaningful with compatibility_domains. Defaults to owner.
+   */
+  compatibilityRole?: ListContactsRequestRole | null
 }
 
 

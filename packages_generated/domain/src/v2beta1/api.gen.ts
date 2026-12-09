@@ -959,6 +959,8 @@ If contacts are not compatible with either the domain or the TLD, the informatio
         method: 'GET',
         path: `/domain/v2beta1/contacts`,
         urlParams: urlParams(
+          ['compatibility_domains', request.compatibilityDomains],
+          ['compatibility_role', request.compatibilityRole],
           ['domain', request.domain],
           ['email', request.email],
           ['email_status', request.emailStatus],
