@@ -196,6 +196,10 @@ export interface Key {
    */
   projectId: string
   /**
+   * ID of the Organization containing the key.
+   */
+  organizationId: string
+  /**
    * Name of the key.
    */
   name: string
