@@ -344,6 +344,10 @@ export interface TaskRun {
    * Run iteration of the task (in loop or retry).
    */
   runIteration?: number | null
+  /**
+   * JSON representation of the resolved input of the task, only set when the workflow run was started in debug mode.
+   */
+  input?: string | null
 }
 
 
@@ -430,6 +434,10 @@ export interface WorkflowRun {
    * Name of the workflow definition.
    */
   workflowDefinitionName: string
+  /**
+   * Defines whether the workflow run was started in debug mode.
+   */
+  debug: boolean
   /**
    * Unique identifier of the workflow version.
    */
@@ -696,6 +704,10 @@ export type StartWorkflowDefinitionRequest = {
    * Contextual environment variables for this specific workflow run.
    */
   environmentVariables?: Record<string, string> | null
+  /**
+   * Defines whether to start the workflow run in debug mode, exposing the input of every task run.
+   */
+  debug: boolean
 }
 
 
