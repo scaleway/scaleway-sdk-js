@@ -1645,13 +1645,13 @@ export type DeleteServerRequest = {
    */
   deleteIpIds?: string[] | null
   /**
-   * Whether to delete all volumes attached to the server. Deletion of SBS volumes is not supported yet.
+   * Whether to delete all volumes attached to the server.
    *
    * One-of ('volumes'): at most one of 'deleteAllVolumes', 'deleteVolumeIds' could be set.
    */
   deleteAllVolumes?: boolean | null
   /**
-   * List of volume IDs to delete. Deletion of SBS volumes is not supported yet.
+   * List of volume IDs to delete.
    *
    * One-of ('volumes'): at most one of 'deleteAllVolumes', 'deleteVolumeIds' could be set.
    */
