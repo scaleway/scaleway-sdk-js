@@ -91,6 +91,7 @@ export const unmarshalSecret = (data: unknown): Secret => {
     keyId: data.key_id ?? null,
     managed: data.managed,
     name: data.name,
+    organizationId: data.organization_id,
     path: data.path,
     projectId: data.project_id,
     protected: data.protected,

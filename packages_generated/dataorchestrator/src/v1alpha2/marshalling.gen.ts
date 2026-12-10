@@ -170,6 +170,7 @@ const unmarshalTaskRun = (data: unknown): TaskRun => {
     duration: data.duration ?? null,
     generativeApiTaskRunDetails: data.generative_api_task_run_details ? unmarshalDefaultTask(data.generative_api_task_run_details) : null,
     id: data.id,
+    input: data.input ?? null,
     objectStorageTaskRunDetails: data.object_storage_task_run_details ? unmarshalObjectStorageTask(data.object_storage_task_run_details) : null,
     output: data.output ?? null,
     raiseTaskRunDetails: data.raise_task_run_details ? unmarshalDefaultTask(data.raise_task_run_details) : null,
@@ -195,6 +196,7 @@ export const unmarshalWorkflowRun = (data: unknown): WorkflowRun => {
 
   return {
     createdAt: unmarshalDate(data.created_at) ?? null,
+    debug: data.debug,
     duration: data.duration ?? null,
     environmentVariables: data.environment_variables,
     errorMessage: data.error_message ?? null,
@@ -277,6 +279,7 @@ export const marshalStartWorkflowDefinitionRequest = (
   request: StartWorkflowDefinitionRequest,
   defaults: DefaultValues,
 ): Record<string, unknown> => ({
+  debug: request.debug,
   environment_variables: request.environmentVariables,
 })
 
