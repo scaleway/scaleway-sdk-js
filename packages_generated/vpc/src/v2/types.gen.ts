@@ -57,6 +57,7 @@ export type RouteType =
   | 'custom'
   | 'interlink'
   | 's2s_vpn'
+  | 'pgwy_vpc'
 
 export type VPCConnectorStatus =
   | 'unknown_vpc_connector_status'

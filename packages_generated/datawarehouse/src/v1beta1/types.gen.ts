@@ -17,6 +17,7 @@ export type DeploymentStatus =
   | 'stopping'
   | 'starting'
   | 'stopped'
+  | 'encryption_key_error'
 
 export type EndpointServiceProtocol =
   | 'unknown_protocol'

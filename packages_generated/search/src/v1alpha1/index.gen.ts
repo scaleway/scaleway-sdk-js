@@ -7,6 +7,7 @@ export * from './constants.gen.js'
 export * from './marshalling.gen.js'
 export type {
   BrmServerInfo,
+  IamSSHKeyInfo,
   ObsDatasourceInfo,
   ObsDatasourceInfoDataType,
   ObsExporterInfo,
