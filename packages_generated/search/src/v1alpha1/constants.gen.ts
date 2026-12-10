@@ -62,6 +62,7 @@ export const RESOURCE_TYPES: ResourceType[] = [
   'mnq_nats_account',
   'sbs_volume',
   'sbs_snapshot',
+  'iam_ssh_key',
   'serverless_job_definition',
   'serverless_sqldb_database',
   'serverless_sqldb_backup',

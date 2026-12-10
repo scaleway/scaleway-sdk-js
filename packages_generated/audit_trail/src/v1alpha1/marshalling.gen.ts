@@ -40,7 +40,7 @@ import type {
   InstancePrivateNetworkInterfaceInfo,
   InstanceServerInfo,
   IpamIpInfo,
-  KafkClusterInfo,
+  KafkaClusterInfo,
   KeyManagerKeyInfo,
   KubernetesACLInfo,
   KubernetesClusterInfo,
@@ -66,6 +66,10 @@ import type {
   ServerlessFunctionsFunctionInfo,
   ServerlessFunctionsNamespaceInfo,
   ServerlessFunctionsTriggerInfo,
+  ServerlessJobsJobDefinitionInfo,
+  ServerlessJobsJobRunInfo,
+  ServerlessJobsSecretInfo,
+  ServerlessJobsTriggerInfo,
   VpcConnectorInfo,
   VpcGwGatewayInfo,
   VpcGwGatewayNetworkInfo,
@@ -590,10 +594,10 @@ const unmarshalIpamIpInfo = (data: unknown): IpamIpInfo => {
   } as IpamIpInfo
 }
 
-const unmarshalKafkClusterInfo = (data: unknown): KafkClusterInfo => {
+const unmarshalKafkaClusterInfo = (data: unknown): KafkaClusterInfo => {
   if (!isJSONObject(data)) {
     throw new TypeError(
-      `Unmarshalling the type 'KafkClusterInfo' failed as data isn't a dictionary.`,
+      `Unmarshalling the type 'KafkaClusterInfo' failed as data isn't a dictionary.`,
     )
   }
 
@@ -602,7 +606,7 @@ const unmarshalKafkClusterInfo = (data: unknown): KafkClusterInfo => {
     pnId: data.pn_id,
     tags: data.tags,
     version: data.version,
-  } as KafkClusterInfo
+  } as KafkaClusterInfo
 }
 
 const unmarshalKeyManagerKeyInfo = (data: unknown): KeyManagerKeyInfo => {
@@ -910,6 +914,54 @@ const unmarshalServerlessFunctionsTriggerInfo = (data: unknown): ServerlessFunct
   } as ServerlessFunctionsTriggerInfo
 }
 
+const unmarshalServerlessJobsJobDefinitionInfo = (data: unknown): ServerlessJobsJobDefinitionInfo => {
+  if (!isJSONObject(data)) {
+    throw new TypeError(
+      `Unmarshalling the type 'ServerlessJobsJobDefinitionInfo' failed as data isn't a dictionary.`,
+    )
+  }
+
+  return {
+  } as ServerlessJobsJobDefinitionInfo
+}
+
+const unmarshalServerlessJobsJobRunInfo = (data: unknown): ServerlessJobsJobRunInfo => {
+  if (!isJSONObject(data)) {
+    throw new TypeError(
+      `Unmarshalling the type 'ServerlessJobsJobRunInfo' failed as data isn't a dictionary.`,
+    )
+  }
+
+  return {
+    jobDefinitionId: data.job_definition_id,
+  } as ServerlessJobsJobRunInfo
+}
+
+const unmarshalServerlessJobsSecretInfo = (data: unknown): ServerlessJobsSecretInfo => {
+  if (!isJSONObject(data)) {
+    throw new TypeError(
+      `Unmarshalling the type 'ServerlessJobsSecretInfo' failed as data isn't a dictionary.`,
+    )
+  }
+
+  return {
+    jobDefinitionId: data.job_definition_id,
+  } as ServerlessJobsSecretInfo
+}
+
+const unmarshalServerlessJobsTriggerInfo = (data: unknown): ServerlessJobsTriggerInfo => {
+  if (!isJSONObject(data)) {
+    throw new TypeError(
+      `Unmarshalling the type 'ServerlessJobsTriggerInfo' failed as data isn't a dictionary.`,
+    )
+  }
+
+  return {
+    jobDefinitionId: data.job_definition_id,
+    sourceType: data.source_type,
+  } as ServerlessJobsTriggerInfo
+}
+
 const unmarshalVpcConnectorInfo = (data: unknown): VpcConnectorInfo => {
   if (!isJSONObject(data)) {
     throw new TypeError(
@@ -1098,7 +1150,7 @@ export const unmarshalResource = (data: unknown): Resource => {
     instancePrivateNetworkInterfaceInfo: data.instance_private_network_interface_info ? unmarshalInstancePrivateNetworkInterfaceInfo(data.instance_private_network_interface_info) : null,
     instanceServerInfo: data.instance_server_info ? unmarshalInstanceServerInfo(data.instance_server_info) : null,
     ipamIpInfo: data.ipam_ip_info ? unmarshalIpamIpInfo(data.ipam_ip_info) : null,
-    kafkClusterInfo: data.kafk_cluster_info ? unmarshalKafkClusterInfo(data.kafk_cluster_info) : null,
+    kafkaClusterInfo: data.kafka_cluster_info ? unmarshalKafkaClusterInfo(data.kafka_cluster_info) : null,
     keyManagerKeyInfo: data.key_manager_key_info ? unmarshalKeyManagerKeyInfo(data.key_manager_key_info) : null,
     keymKeyInfo: data.keym_key_info ? unmarshalKeyManagerKeyInfo(data.keym_key_info) : null,
     kubeAclInfo: data.kube_acl_info ? unmarshalKubernetesACLInfo(data.kube_acl_info) : null,
@@ -1128,6 +1180,10 @@ export const unmarshalResource = (data: unknown): Resource => {
     serverlessFunctionsFunctionInfo: data.serverless_functions_function_info ? unmarshalServerlessFunctionsFunctionInfo(data.serverless_functions_function_info) : null,
     serverlessFunctionsNamespaceInfo: data.serverless_functions_namespace_info ? unmarshalServerlessFunctionsNamespaceInfo(data.serverless_functions_namespace_info) : null,
     serverlessFunctionsTriggerInfo: data.serverless_functions_trigger_info ? unmarshalServerlessFunctionsTriggerInfo(data.serverless_functions_trigger_info) : null,
+    serverlessJobsJobDefinitionInfo: data.serverless_jobs_job_definition_info ? unmarshalServerlessJobsJobDefinitionInfo(data.serverless_jobs_job_definition_info) : null,
+    serverlessJobsJobRunInfo: data.serverless_jobs_job_run_info ? unmarshalServerlessJobsJobRunInfo(data.serverless_jobs_job_run_info) : null,
+    serverlessJobsSecretInfo: data.serverless_jobs_secret_info ? unmarshalServerlessJobsSecretInfo(data.serverless_jobs_secret_info) : null,
+    serverlessJobsTriggerInfo: data.serverless_jobs_trigger_info ? unmarshalServerlessJobsTriggerInfo(data.serverless_jobs_trigger_info) : null,
     type: data.type,
     updatedAt: unmarshalDate(data.updated_at) ?? null,
     vpcConnectorInfo: data.vpc_connector_info ? unmarshalVpcConnectorInfo(data.vpc_connector_info) : null,
