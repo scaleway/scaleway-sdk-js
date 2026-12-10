@@ -11,11 +11,13 @@ export * from './marshalling.gen.js'
 export type {
   AvailableDomain,
   CheckContactsCompatibilityResponse,
+  CheckContactsCompatibilityResponseContactCheckFinding,
   CheckContactsCompatibilityResponseContactCheckResult,
   ClearDNSZoneRecordsRequest,
   ClearDNSZoneRecordsResponse,
   CloneDNSZoneRequest,
   Contact,
+  ContactCheckState,
   ContactEmailStatus,
   ContactExtensionEU,
   ContactExtensionFR,
