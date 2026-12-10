@@ -24,6 +24,7 @@ export const DEPLOYMENT_STATUSES: DeploymentStatus[] = [
   'stopping',
   'starting',
   'stopped',
+  'encryption_key_error',
 ]
 
 /** Lists all values of the enum {@link EndpointServiceProtocol}. */
