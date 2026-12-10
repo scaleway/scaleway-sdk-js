@@ -78,6 +78,7 @@ export const unmarshalKey = (data: unknown): Key => {
     id: data.id,
     locked: data.locked,
     name: data.name,
+    organizationId: data.organization_id,
     origin: data.origin,
     projectId: data.project_id,
     protected: data.protected,
