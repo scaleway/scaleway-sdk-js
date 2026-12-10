@@ -858,6 +858,12 @@ at any time.
     )
 
   
+  /**
+   * Detach and delete a private network interface. Detach a private network interface from a server and then delete it.
+   *
+   * @param request - The request {@link DetachAndDeletePrivateNetworkInterfaceRequest}
+   * @returns A Promise of PrivateNetworkInterface
+   */
   detachAndDeletePrivateNetworkInterface = (request: Readonly<DetachAndDeletePrivateNetworkInterfaceRequest>, options?: RequestOptions) =>
     this.client.fetch<PrivateNetworkInterface>(
       {

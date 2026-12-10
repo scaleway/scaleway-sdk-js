@@ -179,6 +179,10 @@ export interface Secret {
    */
   srn: string
   /**
+   * ID of the Organization containing the secret.
+   */
+  organizationId: string
+  /**
    * ID of the Project containing the secret.
    */
   projectId: string

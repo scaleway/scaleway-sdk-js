@@ -52,6 +52,7 @@ export type ResourceType =
   | 'mnq_nats_account'
   | 'sbs_volume'
   | 'sbs_snapshot'
+  | 'iam_ssh_key'
   | 'serverless_job_definition'
   | 'serverless_sqldb_database'
   | 'serverless_sqldb_backup'
@@ -92,6 +93,14 @@ export interface BrmServerInfo {
    * IP address of the Baremetal server.
    */
   ip: string
+}
+
+
+export interface IamSSHKeyInfo {
+  /**
+   * Fingerprint of the SSH key.
+   */
+  fingerprint: string
 }
 
 
@@ -195,43 +204,49 @@ export interface Resource {
   /**
    * Additional information for a VPC Private Network.
    *
-   * One-of ('info'): at most one of 'vpcPrivateNetworkInfo', 'serverlessFunctionsFunctionInfo', 'serverlessContainersContainerInfo', 'serverlessSqldbBackupInfo', 'baremetalServerInfo', 'obsDatasourceInfo', 'obsExporterInfo', 'woflDefinitionInfo', 'woflRunInfo' could be set.
+   * One-of ('info'): at most one of 'vpcPrivateNetworkInfo', 'serverlessFunctionsFunctionInfo', 'serverlessContainersContainerInfo', 'serverlessSqldbBackupInfo', 'baremetalServerInfo', 'iamSshKeyInfo', 'obsDatasourceInfo', 'obsExporterInfo', 'woflDefinitionInfo', 'woflRunInfo' could be set.
    */
   vpcPrivateNetworkInfo?: VpcPrivateNetworkInfo | null
   /**
    * Additional information for a Serverless Function.
    *
-   * One-of ('info'): at most one of 'vpcPrivateNetworkInfo', 'serverlessFunctionsFunctionInfo', 'serverlessContainersContainerInfo', 'serverlessSqldbBackupInfo', 'baremetalServerInfo', 'obsDatasourceInfo', 'obsExporterInfo', 'woflDefinitionInfo', 'woflRunInfo' could be set.
+   * One-of ('info'): at most one of 'vpcPrivateNetworkInfo', 'serverlessFunctionsFunctionInfo', 'serverlessContainersContainerInfo', 'serverlessSqldbBackupInfo', 'baremetalServerInfo', 'iamSshKeyInfo', 'obsDatasourceInfo', 'obsExporterInfo', 'woflDefinitionInfo', 'woflRunInfo' could be set.
    */
   serverlessFunctionsFunctionInfo?: ServerlessFunctionsFunctionInfo | null
   /**
    * Additional information for a Serverless Container.
    *
-   * One-of ('info'): at most one of 'vpcPrivateNetworkInfo', 'serverlessFunctionsFunctionInfo', 'serverlessContainersContainerInfo', 'serverlessSqldbBackupInfo', 'baremetalServerInfo', 'obsDatasourceInfo', 'obsExporterInfo', 'woflDefinitionInfo', 'woflRunInfo' could be set.
+   * One-of ('info'): at most one of 'vpcPrivateNetworkInfo', 'serverlessFunctionsFunctionInfo', 'serverlessContainersContainerInfo', 'serverlessSqldbBackupInfo', 'baremetalServerInfo', 'iamSshKeyInfo', 'obsDatasourceInfo', 'obsExporterInfo', 'woflDefinitionInfo', 'woflRunInfo' could be set.
    */
   serverlessContainersContainerInfo?: ServerlessContainersContainerInfo | null
   /**
    * Additional information for a Serverless SQL database backup.
    *
-   * One-of ('info'): at most one of 'vpcPrivateNetworkInfo', 'serverlessFunctionsFunctionInfo', 'serverlessContainersContainerInfo', 'serverlessSqldbBackupInfo', 'baremetalServerInfo', 'obsDatasourceInfo', 'obsExporterInfo', 'woflDefinitionInfo', 'woflRunInfo' could be set.
+   * One-of ('info'): at most one of 'vpcPrivateNetworkInfo', 'serverlessFunctionsFunctionInfo', 'serverlessContainersContainerInfo', 'serverlessSqldbBackupInfo', 'baremetalServerInfo', 'iamSshKeyInfo', 'obsDatasourceInfo', 'obsExporterInfo', 'woflDefinitionInfo', 'woflRunInfo' could be set.
    */
   serverlessSqldbBackupInfo?: ServerlessSqldbBackupInfo | null
   /**
    * Additional information for a Baremetal server.
    *
-   * One-of ('info'): at most one of 'vpcPrivateNetworkInfo', 'serverlessFunctionsFunctionInfo', 'serverlessContainersContainerInfo', 'serverlessSqldbBackupInfo', 'baremetalServerInfo', 'obsDatasourceInfo', 'obsExporterInfo', 'woflDefinitionInfo', 'woflRunInfo' could be set.
+   * One-of ('info'): at most one of 'vpcPrivateNetworkInfo', 'serverlessFunctionsFunctionInfo', 'serverlessContainersContainerInfo', 'serverlessSqldbBackupInfo', 'baremetalServerInfo', 'iamSshKeyInfo', 'obsDatasourceInfo', 'obsExporterInfo', 'woflDefinitionInfo', 'woflRunInfo' could be set.
    */
   baremetalServerInfo?: BrmServerInfo | null
   /**
+   * Additional information for an IAM SSH key.
+   *
+   * One-of ('info'): at most one of 'vpcPrivateNetworkInfo', 'serverlessFunctionsFunctionInfo', 'serverlessContainersContainerInfo', 'serverlessSqldbBackupInfo', 'baremetalServerInfo', 'iamSshKeyInfo', 'obsDatasourceInfo', 'obsExporterInfo', 'woflDefinitionInfo', 'woflRunInfo' could be set.
+   */
+  iamSshKeyInfo?: IamSSHKeyInfo | null
+  /**
    * Additional information for an OBS datasource.
    *
-   * One-of ('info'): at most one of 'vpcPrivateNetworkInfo', 'serverlessFunctionsFunctionInfo', 'serverlessContainersContainerInfo', 'serverlessSqldbBackupInfo', 'baremetalServerInfo', 'obsDatasourceInfo', 'obsExporterInfo', 'woflDefinitionInfo', 'woflRunInfo' could be set.
+   * One-of ('info'): at most one of 'vpcPrivateNetworkInfo', 'serverlessFunctionsFunctionInfo', 'serverlessContainersContainerInfo', 'serverlessSqldbBackupInfo', 'baremetalServerInfo', 'iamSshKeyInfo', 'obsDatasourceInfo', 'obsExporterInfo', 'woflDefinitionInfo', 'woflRunInfo' could be set.
    */
   obsDatasourceInfo?: ObsDatasourceInfo | null
   /**
    * Additional information for an OBS exporter.
    *
-   * One-of ('info'): at most one of 'vpcPrivateNetworkInfo', 'serverlessFunctionsFunctionInfo', 'serverlessContainersContainerInfo', 'serverlessSqldbBackupInfo', 'baremetalServerInfo', 'obsDatasourceInfo', 'obsExporterInfo', 'woflDefinitionInfo', 'woflRunInfo' could be set.
+   * One-of ('info'): at most one of 'vpcPrivateNetworkInfo', 'serverlessFunctionsFunctionInfo', 'serverlessContainersContainerInfo', 'serverlessSqldbBackupInfo', 'baremetalServerInfo', 'iamSshKeyInfo', 'obsDatasourceInfo', 'obsExporterInfo', 'woflDefinitionInfo', 'woflRunInfo' could be set.
    */
   obsExporterInfo?: ObsExporterInfo | null
   /**
@@ -244,12 +259,12 @@ export interface Resource {
   updatedAt?: Date | null
   /**
    *
-   * One-of ('info'): at most one of 'vpcPrivateNetworkInfo', 'serverlessFunctionsFunctionInfo', 'serverlessContainersContainerInfo', 'serverlessSqldbBackupInfo', 'baremetalServerInfo', 'obsDatasourceInfo', 'obsExporterInfo', 'woflDefinitionInfo', 'woflRunInfo' could be set.
+   * One-of ('info'): at most one of 'vpcPrivateNetworkInfo', 'serverlessFunctionsFunctionInfo', 'serverlessContainersContainerInfo', 'serverlessSqldbBackupInfo', 'baremetalServerInfo', 'iamSshKeyInfo', 'obsDatasourceInfo', 'obsExporterInfo', 'woflDefinitionInfo', 'woflRunInfo' could be set.
    */
   woflDefinitionInfo?: WoflDefinitionInfo | null
   /**
    *
-   * One-of ('info'): at most one of 'vpcPrivateNetworkInfo', 'serverlessFunctionsFunctionInfo', 'serverlessContainersContainerInfo', 'serverlessSqldbBackupInfo', 'baremetalServerInfo', 'obsDatasourceInfo', 'obsExporterInfo', 'woflDefinitionInfo', 'woflRunInfo' could be set.
+   * One-of ('info'): at most one of 'vpcPrivateNetworkInfo', 'serverlessFunctionsFunctionInfo', 'serverlessContainersContainerInfo', 'serverlessSqldbBackupInfo', 'baremetalServerInfo', 'iamSshKeyInfo', 'obsDatasourceInfo', 'obsExporterInfo', 'woflDefinitionInfo', 'woflRunInfo' could be set.
    */
   woflRunInfo?: WoflRunInfo | null
 }

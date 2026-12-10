@@ -1,6 +1,7 @@
 // This file was automatically generated. DO NOT EDIT.
 // If you have any remark or suggestion do not hesitate to open an issue.
 import type {
+  ContactCheckState,
   ContactEmailStatus,
   ContactExtensionFRMode,
   ContactExtensionNLLegalForm,
@@ -32,6 +33,14 @@ import type {
   TaskType,
 } from './types.gen.js'
 
+
+/** Lists all values of the enum {@link ContactCheckState}. */
+export const CONTACT_CHECK_STATES: ContactCheckState[] = [
+  'unknown_contact_check_state',
+  'compatible',
+  'missing_parameters',
+  'incompatible',
+]
 
 /** Lists all values of the enum {@link ContactEmailStatus}. */
 export const CONTACT_EMAIL_STATUSES: ContactEmailStatus[] = [
@@ -232,6 +241,8 @@ export const LIST_CONTACTS_REQUEST_ORDER_BIES: ListContactsRequestOrderBy[] = [
   'created_at_desc',
   'email_asc',
   'email_desc',
+  'domains_count_asc',
+  'domains_count_desc',
 ]
 
 /** Lists all values of the enum {@link ListContactsRequestRole}. */
