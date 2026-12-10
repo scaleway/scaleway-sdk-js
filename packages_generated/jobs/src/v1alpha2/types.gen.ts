@@ -249,6 +249,10 @@ export interface JobDefinition {
    */
   retryPolicy?: RetryPolicy | null
   /**
+   * When connected to a Private Network, the job runs can access other Scaleway resources in this Private Network.
+   */
+  privateNetworkId?: string | null
+  /**
    * Region in which the job definition exists.
    */
   region: ScwRegion
@@ -342,6 +346,10 @@ export interface JobRun {
    * Number of run attempts.
    */
   attempts?: number | null
+  /**
+   * ID of the Private Network the job run was connected to, copied from the job definition when the run started.
+   */
+  privateNetworkId?: string | null
   /**
    * Region in which the job run exists.
    */
@@ -481,6 +489,10 @@ Environment variables and secrets can be included, and will be expanded before t
    * Retry policy upon a job failure.
    */
   retryPolicy?: RetryPolicy | null
+  /**
+   * The Private Network must belong to the same Project and region as the job.
+   */
+  privateNetworkId?: string | null
 }
 
 
@@ -862,6 +874,10 @@ Environment variables and secrets can be included, and will be expanded before t
    * Retry policy upon a job failure.
    */
   retryPolicy?: UpdateJobDefinitionRequestUpdateRetryPolicy | null
+  /**
+   * The Private Network must belong to the same Project and region as the job. Set to an empty string to disconnect the job.
+   */
+  privateNetworkId?: string | null
 }
 
 

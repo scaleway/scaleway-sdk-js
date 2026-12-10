@@ -5,6 +5,7 @@ import { isJSONObject, marshalBlobToScwFile, marshalDecimal, marshalMoney, marsh
 import type { Zone as ScwZone, Region as ScwRegion, DefaultValues } from '@scaleway/sdk-client'
 import type {
   BrmServerInfo,
+  IamSSHKeyInfo,
   ObsDatasourceInfo,
   ObsExporterInfo,
   ServerlessContainersContainerInfo,
@@ -27,6 +28,18 @@ const unmarshalBrmServerInfo = (data: unknown): BrmServerInfo => {
   return {
     ip: data.ip,
   } as BrmServerInfo
+}
+
+const unmarshalIamSSHKeyInfo = (data: unknown): IamSSHKeyInfo => {
+  if (!isJSONObject(data)) {
+    throw new TypeError(
+      `Unmarshalling the type 'IamSSHKeyInfo' failed as data isn't a dictionary.`,
+    )
+  }
+
+  return {
+    fingerprint: data.fingerprint,
+  } as IamSSHKeyInfo
 }
 
 const unmarshalObsDatasourceInfo = (data: unknown): ObsDatasourceInfo => {
@@ -136,6 +149,7 @@ const unmarshalResource = (data: unknown): Resource => {
     baremetalServerInfo: data.baremetal_server_info ? unmarshalBrmServerInfo(data.baremetal_server_info) : null,
     createdAt: unmarshalDate(data.created_at) ?? null,
     global: data.global ?? null,
+    iamSshKeyInfo: data.iam_ssh_key_info ? unmarshalIamSSHKeyInfo(data.iam_ssh_key_info) : null,
     id: data.id,
     name: data.name ?? null,
     obsDatasourceInfo: data.obs_datasource_info ? unmarshalObsDatasourceInfo(data.obs_datasource_info) : null,
