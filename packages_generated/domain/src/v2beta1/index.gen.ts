@@ -176,6 +176,7 @@ export type {
   TldOffer,
   TransferInDomainRequestTransferRequest,
   UnauthenticatedRegistrarApiSearchAvailableDomainsConsoleRequest,
+  UpdateContactRequest,
   UpdateContactRequestQuestion,
   UpdateDNSZoneNameserversRequest,
   UpdateDNSZoneNameserversResponse,
