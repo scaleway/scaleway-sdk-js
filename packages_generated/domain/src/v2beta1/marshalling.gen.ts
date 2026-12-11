@@ -94,7 +94,9 @@ import type {
   ImportRawDNSZoneRequestBindSource,
   ImportRawDNSZoneRequest,
   RefreshDNSZoneRequest,
+  UpdateContactRequestQuestion,
   NewContact,
+  UpdateContactRequest,
   RegistrarApiBuyDomainsRequest,
   RegistrarApiCheckContactsCompatibilityRequest,
   RegistrarApiCreateContactRequest,
@@ -106,7 +108,6 @@ import type {
   RegistrarApiTradeDomainRequest,
   TransferInDomainRequestTransferRequest,
   RegistrarApiTransferInDomainRequest,
-  UpdateContactRequestQuestion,
   RegistrarApiUpdateContactRequest,
   RegistrarApiUpdateDomainHostRequest,
   RegistrarApiUpdateDomainRequest,
@@ -1474,6 +1475,14 @@ const marshalContactQuestion = (
   question: request.question,
 })
 
+const marshalUpdateContactRequestQuestion = (
+  request: UpdateContactRequestQuestion,
+  defaults: DefaultValues,
+): Record<string, unknown> => ({
+  answer: request.answer,
+  question: request.question,
+})
+
 const marshalNewContact = (
   request: NewContact,
   defaults: DefaultValues,
@@ -1504,6 +1513,33 @@ const marshalNewContact = (
   zip: request.zip,
 })
 
+const marshalUpdateContactRequest = (
+  request: UpdateContactRequest,
+  defaults: DefaultValues,
+): Record<string, unknown> => ({
+  address_line_1: request.addressLine1,
+  address_line_2: request.addressLine2,
+  city: request.city,
+  company_identification_code: request.companyIdentificationCode,
+  contact_id: request.contactId,
+  country: request.country,
+  email: request.email,
+  email_alt: request.emailAlt,
+  extension_eu: ((request.extensionEu != null) ?  marshalContactExtensionEU(request.extensionEu, defaults): undefined),
+  extension_fr: ((request.extensionFr != null) ?  marshalContactExtensionFR(request.extensionFr, defaults): undefined),
+  extension_it: ((request.extensionIt != null) ?  marshalContactExtensionIT(request.extensionIt, defaults): undefined),
+  extension_nl: ((request.extensionNl != null) ?  marshalContactExtensionNL(request.extensionNl, defaults): undefined),
+  fax_number: request.faxNumber,
+  lang: request.lang,
+  phone_number: request.phoneNumber,
+  questions: ((request.questions != null) ?  request.questions.map(elt => marshalUpdateContactRequestQuestion(elt, defaults)): undefined),
+  resale: request.resale,
+  state: request.state,
+  vat_identification_code: request.vatIdentificationCode,
+  whois_opt_in: request.whoisOptIn,
+  zip: request.zip,
+})
+
 export const marshalRegistrarApiBuyDomainsRequest = (
   request: RegistrarApiBuyDomainsRequest,
   defaults: DefaultValues,
@@ -1518,6 +1554,10 @@ export const marshalRegistrarApiBuyDomainsRequest = (
     },
     {param: 'owner_contact',
       value: (request.ownerContact != null) ? marshalNewContact(request.ownerContact, defaults)
+      : undefined,
+    },
+    {param: 'owner_contact_update',
+      value: (request.ownerContactUpdate != null) ? marshalUpdateContactRequest(request.ownerContactUpdate, defaults)
       : undefined,
     },
   ]),  
@@ -1738,14 +1778,6 @@ export const marshalRegistrarApiTransferInDomainRequest = (
       : undefined,
     },
   ]),
-})
-
-const marshalUpdateContactRequestQuestion = (
-  request: UpdateContactRequestQuestion,
-  defaults: DefaultValues,
-): Record<string, unknown> => ({
-  answer: request.answer,
-  question: request.question,
 })
 
 export const marshalRegistrarApiUpdateContactRequest = (

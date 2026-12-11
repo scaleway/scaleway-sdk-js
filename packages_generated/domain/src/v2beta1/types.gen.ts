@@ -491,6 +491,12 @@ export interface TldOffer {
 }
 
 
+export interface UpdateContactRequestQuestion {
+  question?: string | null
+  answer?: string | null
+}
+
+
 export interface CheckContactsCompatibilityResponseContactCheckFinding {
   /**
    * Name of the evaluated rule.
@@ -884,6 +890,94 @@ export interface NewContact {
 }
 
 
+export interface UpdateContactRequest {
+  /**
+   * ID of the contact to update.
+   */
+  contactId: string
+  /**
+   * Email address of the contact.
+   */
+  email?: string | null
+  /**
+   * Alternative email address of the contact.
+   */
+  emailAlt?: string | null
+  /**
+   * Phone number of the contact, normalized to +CC.NationalNumber format.
+   */
+  phoneNumber?: string | null
+  /**
+   * Fax number of the contact, normalized to +CC.NationalNumber format.
+   */
+  faxNumber?: string | null
+  /**
+   * First line of the contact's address.
+   */
+  addressLine1?: string | null
+  /**
+   * Second line of the contact's address.
+   */
+  addressLine2?: string | null
+  /**
+   * Postal code of the contact.
+   */
+  zip?: string | null
+  /**
+   * City of the contact.
+   */
+  city?: string | null
+  /**
+   * Country code of the contact (ISO 3166-1 alpha-2 format). Not updatable; returns an error if changed.
+   */
+  country?: string | null
+  /**
+   * VAT identification code of the contact.
+   */
+  vatIdentificationCode?: string | null
+  /**
+   * Company identification code of the contact (SIRET/SIREN for French contacts, any format for others).
+   */
+  companyIdentificationCode?: string | null
+  /**
+   * Preferred language of the contact.
+   */
+  lang: StdLanguageCode
+  /**
+   * Indicates whether the contact's information can be resold.
+   */
+  resale?: boolean | null
+  /**
+   * Additional information required for AFNIC-managed TLDs (.fr, .re, .pm, .yt, .wf, .tf).
+   */
+  extensionFr?: ContactExtensionFR | null
+  /**
+   * Additional information required for .eu domains. Conditionally required.
+   */
+  extensionEu?: ContactExtensionEU | null
+  /**
+   * Additional information required for .nl domains. Auto-populated for individuals.
+   */
+  extensionNl?: ContactExtensionNL | null
+  /**
+   * Additional information required for .it domains. Contains a PIN.
+   */
+  extensionIt?: ContactExtensionIT | null
+  /**
+   * Indicates whether the contact's information is published in the WHOIS database.
+   */
+  whoisOptIn?: boolean | null
+  /**
+   * State or region of the contact.
+   */
+  state?: string | null
+  /**
+   * @deprecated 
+   */
+  questions?: UpdateContactRequestQuestion[] | null
+}
+
+
 export interface CheckContactsCompatibilityResponseContactCheckResult {
   /**
    * Indicates whether the contact is compatible with the domains or TLDs.
@@ -1243,12 +1337,6 @@ export interface Task {
 export interface TransferInDomainRequestTransferRequest {
   domain: string
   authCode: string
-}
-
-
-export interface UpdateContactRequestQuestion {
-  question?: string | null
-  answer?: string | null
 }
 
 
@@ -1926,15 +2014,21 @@ export type RegistrarApiBuyDomainsRequest = {
   /**
    * ID of the existing contact to use as the domain's owner.
    *
-   * One-of ('ownerContactType'): at most one of 'ownerContactId', 'ownerContact' could be set.
+   * One-of ('ownerContactType'): at most one of 'ownerContactId', 'ownerContact', 'ownerContactUpdate' could be set.
    */
   ownerContactId?: string | null
   /**
    * New contact to create and use as the domain's owner.
    *
-   * One-of ('ownerContactType'): at most one of 'ownerContactId', 'ownerContact' could be set.
+   * One-of ('ownerContactType'): at most one of 'ownerContactId', 'ownerContact', 'ownerContactUpdate' could be set.
    */
   ownerContact?: NewContact | null
+  /**
+   * Existing owner contact to update during the purchase, without a separate UpdateContact call. Only the fields you set are changed; unset fields keep their current values. The update is applied as soon as the payment is confirmed, even if the domain registration later fails.
+   *
+   * One-of ('ownerContactType'): at most one of 'ownerContactId', 'ownerContact', 'ownerContactUpdate' could be set.
+   */
+  ownerContactUpdate?: UpdateContactRequest | null
   /**
    * ID of the existing contact to use as the domain's administrative contact. Optional; falls back to the owner contact if omitted.
    *
