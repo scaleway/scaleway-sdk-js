@@ -196,7 +196,6 @@ export const unmarshalWorkflowRun = (data: unknown): WorkflowRun => {
 
   return {
     createdAt: unmarshalDate(data.created_at) ?? null,
-    debug: data.debug,
     duration: data.duration ?? null,
     environmentVariables: data.environment_variables,
     errorMessage: data.error_message ?? null,
@@ -211,6 +210,7 @@ export const unmarshalWorkflowRun = (data: unknown): WorkflowRun => {
     terminatedAt: unmarshalDate(data.terminated_at) ?? null,
     triggerType: data.trigger_type,
     updatedAt: unmarshalDate(data.updated_at) ?? null,
+    verbose: data.verbose,
     workflowDefinitionId: data.workflow_definition_id,
     workflowDefinitionName: data.workflow_definition_name,
     workflowDsl: data.workflow_dsl,
@@ -279,8 +279,8 @@ export const marshalStartWorkflowDefinitionRequest = (
   request: StartWorkflowDefinitionRequest,
   defaults: DefaultValues,
 ): Record<string, unknown> => ({
-  debug: request.debug,
   environment_variables: request.environmentVariables,
+  verbose: request.verbose,
 })
 
 const marshalUpdateWorkflowDefinitionRequestCronScheduleConfig = (
