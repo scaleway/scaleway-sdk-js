@@ -9,6 +9,8 @@ export type Action =
   | 'create'
   | 'update'
   | 'delete'
+  | 'attach'
+  | 'detach'
 
 export type AlertRuleStatus =
   | 'unknown_status'

@@ -34,6 +34,8 @@ export const ACTIONS: Action[] = [
   'create',
   'update',
   'delete',
+  'attach',
+  'detach',
 ]
 
 /** Lists all values of the enum {@link AlertRuleStatus}. */
