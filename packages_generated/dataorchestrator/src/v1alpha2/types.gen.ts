@@ -345,7 +345,7 @@ export interface TaskRun {
    */
   runIteration?: number | null
   /**
-   * JSON representation of the resolved input of the task, only set when the workflow run was started in debug mode.
+   * JSON representation of the resolved input of the task, only set when the workflow run was started in verbose mode.
    */
   input?: string | null
 }
@@ -435,9 +435,9 @@ export interface WorkflowRun {
    */
   workflowDefinitionName: string
   /**
-   * Defines whether the workflow run was started in debug mode.
+   * Defines whether the workflow run was started in verbose mode.
    */
-  debug: boolean
+  verbose: boolean
   /**
    * Unique identifier of the workflow version.
    */
@@ -705,9 +705,9 @@ export type StartWorkflowDefinitionRequest = {
    */
   environmentVariables?: Record<string, string> | null
   /**
-   * Defines whether to start the workflow run in debug mode, exposing the input of every task run.
+   * Defines whether to start the workflow run in verbose mode, exposing the input of every task run.
    */
-  debug: boolean
+  verbose: boolean
 }
 
 
