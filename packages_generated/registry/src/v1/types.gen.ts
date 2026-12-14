@@ -340,7 +340,7 @@ export type ListImagesRequest = {
    */
   name?: string | null
   /**
-   * Filter by Organization ID.
+   * @deprecated Filter by Organization ID.
    */
   organizationId?: string | null
   /**
@@ -380,7 +380,7 @@ export type ListNamespacesRequest = {
    */
   orderBy?: ListNamespacesRequestOrderBy | null
   /**
-   * Filter by Organization ID.
+   * @deprecated Filter by Organization ID.
    */
   organizationId?: string | null
   /**
