@@ -176,6 +176,7 @@ export const PERMISSION_SET_SCOPE_TYPES: PermissionSetScopeType[] = [
   'projects',
   'organization',
   'account_root_user',
+  'folder',
 ]
 
 /** Lists all values of the enum {@link SamlCertificateOrigin}. */

@@ -117,6 +117,7 @@ export type PermissionSetScopeType =
   | 'projects'
   | 'organization'
   | 'account_root_user'
+  | 'folder'
 
 export type SamlCertificateOrigin =
   | 'unknown_certificate_origin'
