@@ -1,5 +1,273 @@
 # Change Log
 
+## 2.20.0
+
+### Minor Changes
+
+- chore(release): realign git versions with npm (#3356)
+
+- chore: align packages_generated scaffolding with generate-packages template and oxfmt (#2999)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore: sync generated files after build (#2862)
+
+- fix: sdk client deps (#2056)
+
+- chore(deps): update pnpm to v10.33.0 (#2905)
+
+- chore: format generated files (#2652)
+
+- feat(cli): add new cli to manage sdk monorepo (#3186)
+
+- chore: add cursor pagination metadata support (#2879)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- build: migrate from vite to tsdown for library builds (#3616)
+
+- feat(cockpit): add rate limit config for datasource (#3820)
+
+- chore: reorder imports/exports in generated files (#2267)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(deps): update dependency @scaleway/random-name to v5.1.2 (#2297)
+
+- feat: update generated APIs (#3650)
+
+- docs(cockpit): add documentation for enable/disable alert rules requests (#2169)
+
+- chore(release): publish
+
+- docs(cockpit): deprecate managed alerts routes (#2506)
+
+- feat(cockpit): add monthly usage (#2592)
+
+- chore(release): publish
+
+- chore(deps): update node.js to >=20.19.1 (#2094)
+
+- chore(release): publish
+
+- feat: add support for constants (#3286)
+
+- feat(cockpit): add new Data-exporter endpoints + types (#2577)
+
+- chore(release): publish
+
+- chore(deps): update dependency prettier to v3.8.3 (#2907)
+
+- fix(client): restore waitForResource to 4-parameter signature (#3517)
+
+- feat: enable formatting for generated files (#2690)
+
+- chore(release): publish
+
+- chore: new formating (#2667)
+
+- feat(sdk): add metadata of the package (#2902)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore: remove post-generate updates (#3168)
+
+- chore(packages): upgrade deps (#3157)
+
+- chore(typescript): upgrade version (#2916)
+
+- feat(cockpit): expose available metrics for each product (#3971)
+
+- feat: update generated APIs (#3182)
+
+- fix: format (#2683)
+
+- chore(release): publish
+
+- chore(cockpit): release documentation for data-exporter (#2733)
+
+- Update generated APIs (#3845)
+
+- chore(deps): update node.js to >=20.19.6 (#2604)
+
+- chore(generate-api): use metadata instead of ts-morph (#2901)
+
+- feat(cockpit): increase data-source max retention (#2041)
+
+- chore(release): publish
+
+- feat(sdk): unify tools (#2903)
+
+- fix(cockpit): add small precisions in documentation (#2159)
+
+- chore(release): publish
+
+- fix(bundled): remove bundled as it's buggy with deps inside pack with… (#2096)
+
+- chore(lint): lint tsconfigs (#2968)
+
+- feat: publish packages as ESM only (#2624)
+
+- chore(deps): remove all unused deps (#3165)
+
+- chore(release): publish
+
+- chore: apply Biome formatting to generated files (#2757)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- feat(partner): remove siren_number from CreateOrganization and Organization (#3530)
+
+- fix(cockpit): respect newline (#2556)
+
+- chore(release): publish
+
+- feat(cockpit): add getRulesCount endpoint (#2219)
+
+- chore(deps): update node.js to >=20.19.4 (#2280)
+
+- feat(sdk): generated packages (#2029)
+
+- feat: update generated APIs (#3600)
+
+- chore(release): publish
+
+- feat(cockpit): add product and family fields in alert listing (#2152)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- feat(generation): improve ts metadata (#3242)
+
+- chore(engines): remove node engines (#3336)
+
+- fix(sdk): missing git url inside package.json (#3179)
+
+- fix(build): output (#2842)
+
+- feat: update generated APIs (#2568)
+
+- chore(release): publish
+
+- Update generated APIs (#3770)
+
+- feat(sdk-react): add react sdk (#2794)
+
+- feat(cockpit): add new region field to exporter (#2848)
+
+- chore(release): publish
+
+- chore(cockpit): change documentation order + required field + data-exporter rework (#2704)
+
+- fix(cockpit): remove visibitiy none one managed alerts (#2596)
+
+- chore: fix metadata.gen.ts for returnTypeNamespace (#3360)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- feat: add extension .js for nodenext (#2492)
+
+- Update generated APIs (#3745)
+
+- fix: change tabs into space (#2688)
+
+- chore(cockpit): add it-mil support in doc (#3780)
+
+- fix: improve config formatting and exclude sdk index (#2675)
+
+- chore(release): publish
+
+- docs(cockpit): fix documentation string on preconfigured rules (#2072)
+
+- chore(release): publish
+
+- chore(packages): add licence field, use exports field everywhere (#2147)
+
+- fix(cockpit): add return object for enable/disable alert endpoints (#2045)
+
+- feat(chore): add automatic README generation for npm packages (#2541)
+
+- chore: reorganize import (#2520)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(fmt): apply biome import reordering to generated packages (#2954)
+
+- chore: add extension .js for nodenext in generated files (#2472)
+
+- chore(deps): update node.js to >=20.20.2 (#2960)
+
+- chore(release): publish
+
+- fix: export locality (#2200)
+
+- chore: fix formating (#2669)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- feat(cockpit): add datasource filter on listAlert endpoint (#2126)
+
+- chore(release): publish
+
+- fix(oxlint): enable eslint/max-params as error (#3492)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore: format generated files (#2659)
+
+- chore(release): publish
+
+- feat(cockpit): add rule status on ListAlert endpoint (#2236)
+
+- chore(deps): update vitest monorepo to v5 (#3673)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(deps): update dependency vite to v8.2.0 (#3205)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- docs(cockpit): rework regional api (#2128)
+
+- chore(cockpit): deprecate grafana users (#2560)
+
+- docs(cockpit): rephrase deprecation notes to fix lint error (#2557)
+
 ## 2.19.0
 
 ### Minor Changes

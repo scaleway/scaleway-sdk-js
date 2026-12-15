@@ -1,5 +1,27 @@
 # Change Log
 
+## 4.3.5
+
+### Patch Changes
+
+- Updated dependencies:
+  - @scaleway/sdk-audit-trail@2.38.0
+  - @scaleway/sdk-autoscaling@2.20.0
+  - @scaleway/sdk-cockpit@2.20.0
+  - @scaleway/sdk-dataorchestrator@1.3.0
+  - @scaleway/sdk-datawarehouse@2.26.0
+  - @scaleway/sdk-domain@2.24.0
+  - @scaleway/sdk-iam@2.24.0
+  - @scaleway/sdk-instance@2.32.0
+  - @scaleway/sdk-jobs@2.21.0
+  - @scaleway/sdk-key-manager@2.25.0
+  - @scaleway/sdk-product-catalog@2.36.0
+  - @scaleway/sdk-registry@2.20.0
+  - @scaleway/sdk-search@1.21.0
+  - @scaleway/sdk-secret@2.20.0
+  - @scaleway/sdk-tem@2.19.0
+  - @scaleway/sdk-vpc@2.24.0
+
 ## 4.3.4
 
 ### Patch Changes

@@ -1,5 +1,221 @@
 # Change Log
 
+## 2.19.0
+
+### Minor Changes
+
+- chore(release): realign git versions with npm (#3356)
+
+- chore: align packages_generated scaffolding with generate-packages template and oxfmt (#2999)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore: sync generated files after build (#2862)
+
+- feat(tem): add mx records validation in get domain last status (#2409)
+
+- fix: sdk client deps (#2056)
+
+- chore: format generated files (#2652)
+
+- feat(cli): add new cli to manage sdk monorepo (#3186)
+
+- chore: add cursor pagination metadata support (#2879)
+
+- chore(release): publish
+
+- build: migrate from vite to tsdown for library builds (#3616)
+
+- chore: reorder imports/exports in generated files (#2267)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- feat(tem): add filter to list offer subscriptions (#3240)
+
+- chore(deps): update dependency @scaleway/random-name to v5.1.2 (#2297)
+
+- feat: update generated APIs (#3650)
+
+- chore(release): publish
+
+- chore(deps): update node.js to >=20.19.1 (#2094)
+
+- chore(release): publish
+
+- feat: add support for constants (#3286)
+
+- chore(release): publish
+
+- chore(deps): update dependency prettier to v3.8.3 (#2907)
+
+- fix(client): restore waitForResource to 4-parameter signature (#3517)
+
+- feat: update generated APIs (#2881)
+
+- feat: enable formatting for generated files (#2690)
+
+- chore(release): publish
+
+- chore: new formating (#2667)
+
+- feat(sdk): add metadata of the package (#2902)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore: remove post-generate updates (#3168)
+
+- chore(packages): upgrade deps (#3157)
+
+- chore(typescript): upgrade version (#2916)
+
+- feat: update generated APIs (#3182)
+
+- fix: format (#2683)
+
+- chore(release): publish
+
+- docs(tem): update mimetype allowed (#2586)
+
+- Update generated APIs (#3845)
+
+- chore(deps): update node.js to >=20.19.6 (#2604)
+
+- chore(generate-api): use metadata instead of ts-morph (#2901)
+
+- chore(release): publish
+
+- feat(sdk): unify tools (#2903)
+
+- chore(release): publish
+
+- fix(bundled): remove bundled as it's buggy with deps inside pack with… (#2096)
+
+- chore(lint): lint tsconfigs (#2968)
+
+- feat: publish packages as ESM only (#2624)
+
+- chore(deps): remove all unused deps (#3165)
+
+- chore(release): publish
+
+- chore: apply Biome formatting to generated files (#2757)
+
+- chore(release): publish
+
+- feat(partner): remove siren_number from CreateOrganization and Organization (#3530)
+
+- feat(tem): remove the subject 6 char limitation (#2580)
+
+- chore(release): publish
+
+- chore(deps): update node.js to >=20.19.4 (#2280)
+
+- feat(sdk): generated packages (#2029)
+
+- feat: update generated APIs (#3600)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- feat(generation): improve ts metadata (#3242)
+
+- chore(engines): remove node engines (#3336)
+
+- fix(sdk): missing git url inside package.json (#3179)
+
+- fix(build): output (#2842)
+
+- chore(release): publish
+
+- feat(sdk-react): add react sdk (#2794)
+
+- chore(release): publish
+
+- chore: fix metadata.gen.ts for returnTypeNamespace (#3360)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- feat: add extension .js for nodenext (#2492)
+
+- Update generated APIs (#3745)
+
+- fix: change tabs into space (#2688)
+
+- fix: improve config formatting and exclude sdk index (#2675)
+
+- chore(packages): add licence field, use exports field everywhere (#2147)
+
+- feat(chore): add automatic README generation for npm packages (#2541)
+
+- chore: reorganize import (#2520)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(fmt): apply biome import reordering to generated packages (#2954)
+
+- chore: add extension .js for nodenext in generated files (#2472)
+
+- chore(deps): update node.js to >=20.20.2 (#2960)
+
+- fix: export locality (#2200)
+
+- feat(tem): add dkim, spf and mx records in domain message (#2417)
+
+- chore: fix formating (#2669)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- fix(oxlint): enable eslint/max-params as error (#3492)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore: format generated files (#2659)
+
+- chore(release): publish
+
+- chore(deps): update vitest monorepo to v5 (#3673)
+
+- chore(release): publish
+
+- feat(tem): add max subject len in email creation (#2227)
+
+- chore(release): publish
+
+- chore(deps): update dependency vite to v8.2.0 (#3205)
+
+- chore(release): publish
+
+- chore(release): publish
+
 ## 2.18.2
 
 ### Patch Changes

@@ -1,5 +1,279 @@
 # Change Log
 
+## 2.24.0
+
+### Minor Changes
+
+- chore(release): realign git versions with npm (#3356)
+
+- chore: align packages_generated scaffolding with generate-packages template and oxfmt (#2999)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore: sync generated files after build (#2862)
+
+- fix: sdk client deps (#2056)
+
+- chore(deps): update pnpm to v10.33.0 (#2905)
+
+- chore: format generated files (#2652)
+
+- feat(iam): add all_users and all_applications marker for special IAM groups (#3227)
+
+- feat(iam): add `GetSamlCertificate` method (#2826)
+
+- feat(cli): add new cli to manage sdk monorepo (#3186)
+
+- chore: add cursor pagination metadata support (#2879)
+
+- chore(release): publish
+
+- build: migrate from vite to tsdown for library builds (#3616)
+
+- chore: reorder imports/exports in generated files (#2267)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(deps): update dependency @scaleway/random-name to v5.1.2 (#2297)
+
+- feat: update generated APIs (#3650)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(deps): update node.js to >=20.19.1 (#2094)
+
+- chore(release): publish
+
+- feat: add support for constants (#3286)
+
+- chore(release): publish
+
+- chore(deps): update dependency prettier to v3.8.3 (#2907)
+
+- feat: update generated APIs (#2881)
+
+- feat: enable formatting for generated files (#2690)
+
+- chore(release): publish
+
+- feat(iam): allow @ in username (#2212)
+
+- chore: new formating (#2667)
+
+- feat(sdk): add metadata of the package (#2902)
+
+- chore(lint): update generated files (#2594)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- feat(iam): rework saml endpoints (#2346)
+
+- feat(iam/v1alpha1): add UpdateOrganizationLoginMethods (#2484)
+
+- chore: remove post-generate updates (#3168)
+
+- chore(packages): upgrade deps (#3157)
+
+- chore(release): publish
+
+- chore(typescript): upgrade version (#2916)
+
+- feat(iam): add WebAuthn handling endpoints (#2737)
+
+- feat(iam): add max_login_session_days security setting (#2450)
+
+- feat: update generated APIs (#3576)
+
+- chore(release): publish
+
+- feat(iam): add SCIM related endpoints (#2562)
+
+- feat: update generated APIs (#3182)
+
+- fix: format (#2683)
+
+- chore(release): publish
+
+- Update generated APIs (#3845)
+
+- chore(deps): update node.js to >=20.19.6 (#2604)
+
+- chore(generate-api): use metadata instead of ts-morph (#2901)
+
+- chore(release): publish
+
+- feat(sdk): unify tools (#2903)
+
+- chore: remove whitespaces (#3057)
+
+- chore(release): publish
+
+- fix(bundled): remove bundled as it's buggy with deps inside pack with… (#2096)
+
+- feat(k8s): remove deprecated field available_container_runtimes (#3634)
+
+- chore(lint): lint tsconfigs (#2968)
+
+- feat: publish packages as ESM only (#2624)
+
+- chore(deps): remove all unused deps (#3165)
+
+- chore(release): publish
+
+- chore: apply Biome formatting to generated files (#2757)
+
+- chore(release): publish
+
+- feat(partner): remove siren_number from CreateOrganization and Organization (#3530)
+
+- fix(iam/v1alpha1): add max_bytes rule to password validation (#2259)
+
+- chore(release): publish
+
+- feat(iam/v1): add scim GetSchemas (#2800)
+
+- chore(deps): update node.js to >=20.19.4 (#2280)
+
+- feat(iam): remove guest from user type (#2494)
+
+- feat(sdk): generated packages (#2029)
+
+- feat: update generated APIs (#3600)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- feat(iam): add GetOrganization and SetOrganizationAlias (#2183)
+
+- feat(iam): increase rules condition max_len to 2048 (#2172)
+
+- chore(release): publish
+
+- feat(iam/v1alpha1): add user connection routes (#2164)
+
+- feat(generation): improve ts metadata (#3242)
+
+- feat(iam): increase max username length (#2674)
+
+- chore(engines): remove node engines (#3336)
+
+- fix(sdk): missing git url inside package.json (#3179)
+
+- fix(build): output (#2842)
+
+- feat: update generated APIs (#2568)
+
+- chore(release): publish
+
+- feat(sdk-react): add react sdk (#2794)
+
+- feat: add support for srn (#3524)
+
+- chore(release): publish
+
+- feat(iam): add expires_at to updateable API key fields (#2532)
+
+- feat(iam): add guest migration endpoint (#2132)
+
+- chore: fix metadata.gen.ts for returnTypeNamespace (#3360)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- Update generated APIs (#3745)
+
+- feat(iam): add webauthn registration public key fields (#2744)
+
+- fix: change tabs into space (#2688)
+
+- feat(iam): add max_api_key_expiration_duration to OrganizationSecuritySettings (#2527)
+
+- fix: improve config formatting and exclude sdk index (#2675)
+
+- chore(packages): add licence field, use exports field everywhere (#2147)
+
+- chore(release): publish
+
+- fix(iam/v1alpha1): set UpdateOrganizationLoginMethods body (#2508)
+
+- feat(chore): add automatic README generation for npm packages (#2541)
+
+- feat(iam/v1alpha1): add GetSamlInformation (#2324)
+
+- chore: reorganize import (#2520)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(fmt): apply biome import reordering to generated packages (#2954)
+
+- chore: add extension .js for nodenext in generated files (#2472)
+
+- chore(deps): update node.js to >=20.20.2 (#2960)
+
+- chore(release): publish
+
+- feat(iam): remove MigrateOrganizationGuests method (#2507)
+
+- chore: fix formating (#2669)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- feat(iam): add saml certificate expires_at field (#2248)
+
+- feat(iam/v1alpha1): add ParseSamlMetadata (#2523)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- feat(iam): add GetOrganizationScim method (#2633)
+
+- chore(release): publish
+
+- chore: format generated files (#2659)
+
+- chore(release): publish
+
+- chore(deps): update vitest monorepo to v5 (#3673)
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(release): publish
+
+- chore(deps): update dependency vite to v8.2.0 (#3205)
+
+- fix(iam/v1alpha1): add max_bytes rule to update password validation (#2260)
+
+- chore(release): publish
+
+- chore(release): publish
+
 ## 2.23.2
 
 ### Patch Changes
