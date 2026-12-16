@@ -724,11 +724,11 @@ export type ListInvoicesRequest = {
    */
   organizationId?: string | null
   /**
-   * Return only invoice with start date greater than billing_period_start.
+   * Return only invoice with start date greater than the first day of the month of billing_period_start.
    */
   billingPeriodStartAfter?: Date | null
   /**
-   * Return only invoice with start date less than billing_period_start.
+   * Return only invoice with start date less than the last day of the month of billing_period_start.
    */
   billingPeriodStartBefore?: Date | null
   /**
