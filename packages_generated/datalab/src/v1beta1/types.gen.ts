@@ -76,6 +76,14 @@ export interface ClusterVersion {
    */
   version: string
   /**
+   * The SRN of the cluster version.
+   */
+  srn: string
+  /**
+   * The region on which the cluster version is available.
+   */
+  region: ScwRegion
+  /**
    * The end of life date of the cluster version.
    */
   endOfLife?: Date | null
@@ -121,6 +129,14 @@ export interface NotebookVersion {
    * The version of the notebook.
    */
   version: string
+  /**
+   * The SRN of the notebook version.
+   */
+  srn: string
+  /**
+   * The region on which the notebook version is available.
+   */
+  region: ScwRegion
   /**
    * The end of life date of the notebook version.
    */
@@ -182,6 +198,10 @@ export interface Datalab {
    * The unique identifier of the cluster.
    */
   id: string
+  /**
+   * The SRN of the cluster.
+   */
+  srn: string
   /**
    * The unique identifier of the project where the cluster has been created.
    */
@@ -265,6 +285,14 @@ export interface NodeType {
    * The description of the node type.
    */
   description: string
+  /**
+   * The SRN of the node type.
+   */
+  srn: string
+  /**
+   * The region of the node type.
+   */
+  region: ScwRegion
   /**
    * The number of vCPUs.
    */
