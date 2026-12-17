@@ -155,6 +155,7 @@ export const unmarshalPartner = (data: unknown): Partner => {
     createdAt: unmarshalDate(data.created_at) ?? null,
     id: data.id,
     l3Connectivity: data.l3_connectivity,
+    logoDarkUrl: data.logo_dark_url,
     logoUrl: data.logo_url,
     name: data.name,
     portalUrl: data.portal_url,
