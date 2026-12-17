@@ -3,6 +3,7 @@
 export * from '@scaleway/sdk-account'
 export * from '@scaleway/sdk-annotations'
 export * from '@scaleway/sdk-applesilicon'
+export * from '@scaleway-internal/sdk-artifactregistry'
 export * from '@scaleway/sdk-audit-trail'
 export * from '@scaleway/sdk-autoscaling'
 export * from '@scaleway/sdk-baremetal'
