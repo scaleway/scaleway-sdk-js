@@ -919,6 +919,10 @@ export interface Grafana {
    */
   projectId: string
   /**
+   * Grafana org id.
+   */
+  grafanaOrgId: number
+  /**
    * The SRN of the grafana.
    */
   srn: string

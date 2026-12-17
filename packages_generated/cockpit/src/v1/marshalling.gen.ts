@@ -394,6 +394,7 @@ export const unmarshalGrafana = (data: unknown): Grafana => {
   }
 
   return {
+    grafanaOrgId: data.grafana_org_id,
     grafanaUrl: data.grafana_url,
     projectId: data.project_id,
     srn: data.srn,
