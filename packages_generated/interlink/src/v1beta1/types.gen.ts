@@ -309,7 +309,7 @@ export interface Partner {
    */
   contactEmail: string
   /**
-   * Image URL of the partner's logo.
+   * Image URL of the partner's logo (Light version).
    */
   logoUrl: string
   /**
@@ -328,6 +328,10 @@ export interface Partner {
    * Whether or not the partner supports L3 connectivity.
    */
   l3Connectivity: boolean
+  /**
+   * Image URL of the partner's logo (Dark version).
+   */
+  logoDarkUrl: string
   /**
    * Region of the partner.
    */
