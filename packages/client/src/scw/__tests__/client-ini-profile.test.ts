@@ -79,7 +79,7 @@ describe('assertValidAuthenticationSecrets', () => {
       })
     }).toThrow(
       new Error(
-        `Invalid access key format 'SCW0123', expected SCWXXXXXXXXXXXXXXXXX format. See https://www.scaleway.com/en/docs/identity-and-access-management/iam/how-to/create-api-keys/`,
+        `Invalid access key format, expected SCWXXXXXXXXXXXXXXXXX format. See https://www.scaleway.com/en/docs/identity-and-access-management/iam/how-to/create-api-keys/`,
       ),
     )
   })
@@ -92,7 +92,7 @@ describe('assertValidAuthenticationSecrets', () => {
       })
     }).toThrow(
       new Error(
-        `Invalid secret key format 'e4b83996-4c60-449a-98d2', expected a UUID: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx. See https://www.scaleway.com/en/docs/identity-and-access-management/iam/how-to/create-api-keys/`,
+        `Invalid secret key format, expected a UUID: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx. See https://www.scaleway.com/en/docs/identity-and-access-management/iam/how-to/create-api-keys/`,
       ),
     )
   })
