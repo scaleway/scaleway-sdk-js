@@ -1,6 +1,7 @@
 // This file was automatically generated. DO NOT EDIT.
 // If you have any remark or suggestion do not hesitate to open an issue.
 import type { Decimal, Money, ServiceInfo, Region as ScwRegion, ScwFile, TimeSeries, Zone as ScwZone} from '@scaleway/sdk-client'
+import type {ResourceType as ResourceV1ResourceType,} from '@scaleway/sdk-resource/v1'
 import type {CountryCode as StdCountryCode,} from '@scaleway/sdk-std'
 
 
@@ -659,12 +660,17 @@ export interface WoflWorkflowVersionInfo {
 
 export interface Resource {
   id: string
+  /**
+   * @deprecated 
+   */
   type: ResourceType
   createdAt?: Date | null
   updatedAt?: Date | null
   deletedAt?: Date | null
   name?: string | null
   action?: Action | null
+  resourceType: ResourceV1ResourceType
+  resourceSrn: string
   /**
    * @deprecated 
    *
