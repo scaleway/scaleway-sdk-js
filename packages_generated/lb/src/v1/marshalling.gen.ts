@@ -85,6 +85,7 @@ import type {
   ZonedApiCreateSubscriberRequest,
   ZonedApiDetachPrivateNetworkRequest,
   ZonedApiMigrateLbRequest,
+  ZonedApiMoveIpamRegionalIPRequest,
   ZonedApiRemoveBackendServersRequest,
   AclSpec,
   ZonedApiSetAclsRequest,
@@ -1522,6 +1523,13 @@ export const marshalZonedApiMigrateLbRequest = (
   defaults: DefaultValues,
 ): Record<string, unknown> => ({
   type: request.type,
+})
+
+export const marshalZonedApiMoveIpamRegionalIPRequest = (
+  request: ZonedApiMoveIpamRegionalIPRequest,
+  defaults: DefaultValues,
+): Record<string, unknown> => ({
+  ipam_id: request.ipamId,
 })
 
 export const marshalZonedApiRemoveBackendServersRequest = (
