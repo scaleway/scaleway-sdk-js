@@ -173,6 +173,7 @@ export type {
   ZonedApiListRoutesRequest,
   ZonedApiListSubscriberRequest,
   ZonedApiMigrateLbRequest,
+  ZonedApiMoveIpamRegionalIPRequest,
   ZonedApiReleaseIpRequest,
   ZonedApiRemoveBackendServersRequest,
   ZonedApiSetAclsRequest,
