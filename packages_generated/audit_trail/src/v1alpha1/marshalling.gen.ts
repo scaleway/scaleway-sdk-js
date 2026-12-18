@@ -1167,6 +1167,8 @@ export const unmarshalResource = (data: unknown): Resource => {
     name: data.name ?? null,
     observabilityAlertRuleInfo: data.observability_alert_rule_info ? unmarshalObservabilityAlertRuleInfo(data.observability_alert_rule_info) : null,
     observabilityContactPointInfo: data.observability_contact_point_info ? unmarshalObservabilityContactPointInfo(data.observability_contact_point_info) : null,
+    resourceSrn: data.resource_srn,
+    resourceType: data.resource_type,
     secmSecretInfo: data.secm_secret_info ? unmarshalSecretManagerSecretInfo(data.secm_secret_info) : null,
     secmSecretVersionInfo: data.secm_secret_version_info ? unmarshalSecretManagerSecretVersionInfo(data.secm_secret_version_info) : null,
     secretManagerSecretInfo: data.secret_manager_secret_info ? unmarshalSecretManagerSecretInfo(data.secret_manager_secret_info) : null,

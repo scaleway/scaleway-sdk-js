@@ -73,6 +73,7 @@ import {
   marshalZonedApiCreateSubscriberRequest,
   marshalZonedApiDetachPrivateNetworkRequest,
   marshalZonedApiMigrateLbRequest,
+  marshalZonedApiMoveIpamRegionalIPRequest,
   marshalZonedApiRemoveBackendServersRequest,
   marshalZonedApiSetAclsRequest,
   marshalZonedApiSetBackendServersRequest,
@@ -205,6 +206,7 @@ import type {
   ZonedApiListRoutesRequest,
   ZonedApiListSubscriberRequest,
   ZonedApiMigrateLbRequest,
+  ZonedApiMoveIpamRegionalIPRequest,
   ZonedApiReleaseIpRequest,
   ZonedApiRemoveBackendServersRequest,
   ZonedApiSetAclsRequest,
@@ -539,6 +541,20 @@ export class ZonedAPI extends ParentAPI {
         signal: options?.signal,
       },
       unmarshalIpamIP,
+    )
+
+  
+  moveIpamRegionalIP = (request: Readonly<ZonedApiMoveIpamRegionalIPRequest>, options?: RequestOptions) =>
+    this.client.fetch<void>(
+      {
+        body: JSON.stringify(
+          marshalZonedApiMoveIpamRegionalIPRequest(request, this.client.settings),
+        ),
+        headers: { ...jsonContentHeaders, ...options?.headers },
+        method: 'POST',
+        path: `/lb/v1/zones/${validatePathParam('zone', request.zone ?? this.client.settings.defaultZone)}/lbs/${validatePathParam('lbId', request.lbId)}/move-ipam`,
+        signal: options?.signal,
+      },
     )
 
   

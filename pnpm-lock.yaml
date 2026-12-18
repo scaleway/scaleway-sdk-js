@@ -286,6 +286,9 @@ importers:
       '@scaleway-internal/sdk-artifactregistry':
         specifier: workspace:*
         version: link:../../packages_generated/artifactregistry
+      '@scaleway-internal/sdk-resource':
+        specifier: workspace:*
+        version: link:../../packages_generated/resource
       '@scaleway/sdk-account':
         specifier: workspace:*
         version: link:../../packages_generated/account
@@ -1488,6 +1491,22 @@ importers:
     devDependencies:
       '@repo/configs':
         specifier: workspace:^
+        version: link:../../tools/configs
+      '@scaleway/sdk-client':
+        specifier: workspace:^
+        version: link:../../packages/client
+
+  packages_generated/resource:
+    dependencies:
+      '@scaleway/random-name':
+        specifier: 'catalog:'
+        version: 6.0.2
+      '@scaleway/sdk-std':
+        specifier: workspace:^
+        version: link:../std
+    devDependencies:
+      '@repo/configs':
+        specifier: workspace:*
         version: link:../../tools/configs
       '@scaleway/sdk-client':
         specifier: workspace:^
