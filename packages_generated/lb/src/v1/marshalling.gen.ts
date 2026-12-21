@@ -38,6 +38,9 @@ import type {
   ListBackendStatsResponse,
   ListBackendsResponse,
   ListCertificatesResponse,
+  LbPeer,
+  FailoverGroup,
+  ListFailoverGroupsResponse,
   ListFrontendsResponse,
   ListIpsResponse,
   ListLbPrivateNetworksResponse,
@@ -85,6 +88,7 @@ import type {
   ZonedApiCreateSubscriberRequest,
   ZonedApiDetachPrivateNetworkRequest,
   ZonedApiMigrateLbRequest,
+  ZonedApiMoveIpamRegionalIPRequest,
   ZonedApiRemoveBackendServersRequest,
   AclSpec,
   ZonedApiSetAclsRequest,
@@ -665,6 +669,46 @@ export const unmarshalListCertificatesResponse = (data: unknown): ListCertificat
     certificates: unmarshalArrayOfObject(data.certificates, unmarshalCertificate),
     totalCount: data.total_count,
   } as ListCertificatesResponse
+}
+
+const unmarshalLbPeer = (data: unknown): LbPeer => {
+  if (!isJSONObject(data)) {
+    throw new TypeError(
+      `Unmarshalling the type 'LbPeer' failed as data isn't a dictionary.`,
+    )
+  }
+
+  return {
+    active: data.active,
+    lbId: data.lb_id,
+    lbZone: data.lb_zone,
+  } as LbPeer
+}
+
+const unmarshalFailoverGroup = (data: unknown): FailoverGroup => {
+  if (!isJSONObject(data)) {
+    throw new TypeError(
+      `Unmarshalling the type 'FailoverGroup' failed as data isn't a dictionary.`,
+    )
+  }
+
+  return {
+    ipamId: data.ipam_id,
+    lbs: unmarshalArrayOfObject(data.lbs, unmarshalLbPeer),
+  } as FailoverGroup
+}
+
+export const unmarshalListFailoverGroupsResponse = (data: unknown): ListFailoverGroupsResponse => {
+  if (!isJSONObject(data)) {
+    throw new TypeError(
+      `Unmarshalling the type 'ListFailoverGroupsResponse' failed as data isn't a dictionary.`,
+    )
+  }
+
+  return {
+    failoverGroups: unmarshalArrayOfObject(data.failover_groups, unmarshalFailoverGroup),
+    totalCount: data.total_count,
+  } as ListFailoverGroupsResponse
 }
 
 export const unmarshalListFrontendsResponse = (data: unknown): ListFrontendsResponse => {
@@ -1522,6 +1566,13 @@ export const marshalZonedApiMigrateLbRequest = (
   defaults: DefaultValues,
 ): Record<string, unknown> => ({
   type: request.type,
+})
+
+export const marshalZonedApiMoveIpamRegionalIPRequest = (
+  request: ZonedApiMoveIpamRegionalIPRequest,
+  defaults: DefaultValues,
+): Record<string, unknown> => ({
+  ipam_id: request.ipamId,
 })
 
 export const marshalZonedApiRemoveBackendServersRequest = (
