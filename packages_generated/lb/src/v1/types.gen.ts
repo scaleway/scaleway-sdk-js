@@ -93,6 +93,10 @@ export type ListCertificatesRequestOrderBy =
   | 'name_asc'
   | 'name_desc'
 
+export type ListFailoverGroupsRequestOrderBy =
+  | 'created_at_asc'
+  | 'created_at_desc'
+
 export type ListFrontendsRequestOrderBy =
   | 'created_at_asc'
   | 'created_at_desc'
@@ -837,6 +841,22 @@ export interface Frontend {
 }
 
 
+export interface LbPeer {
+  /**
+   * ID of the Load Balancer.
+   */
+  lbId: string
+  /**
+   * Availability Zone of the Load Balancer.
+   */
+  lbZone: string
+  /**
+   * Specifies if the Load Balancer is currently bearing the ip of the group.
+   */
+  active: boolean
+}
+
+
 export interface PrivateNetworkDHCPConfig {
   /**
    * @deprecated 
@@ -976,6 +996,18 @@ export interface Acl {
    * The SRN of the ACL.
    */
   srn: string
+}
+
+
+export interface FailoverGroup {
+  /**
+   * ID of the ipam which can be moved between the load balancers for failover.
+   */
+  ipamId: string
+  /**
+   * List of Load Balancers that are part of the group in which the ipam can move.
+   */
+  lbs: LbPeer[]
 }
 
 
@@ -1920,6 +1952,12 @@ export interface ListCertificatesResponse {
   /**
    * The total number of objects.
    */
+  totalCount: number
+}
+
+
+export interface ListFailoverGroupsResponse {
+  failoverGroups: FailoverGroup[]
   totalCount: number
 }
 
@@ -3441,6 +3479,38 @@ export type ZonedApiListCertificatesRequest = {
 }
 
 
+export type ZonedApiListFailoverGroupsRequest = {
+  /**
+   * Zone to target. If none is passed will use default zone from the config.
+   */
+  zone?: ScwZone | null
+  /**
+   * Sort order of failover groups in the response.
+   */
+  orderBy?: ListFailoverGroupsRequestOrderBy | null
+  /**
+   * The page number to return, from the paginated results.
+   */
+  page?: number | null
+  /**
+   * Number of groups to return.
+   */
+  pageSize?: number | null
+  /**
+   * Scaleway Project ID to filter for.
+   */
+  projectId?: string | null
+  /**
+   * Load Balancer ID to filter for.
+   */
+  lbId?: string | null
+  /**
+   * Ipam ID to filter for.
+   */
+  ipamId?: string | null
+}
+
+
 export type ZonedApiListFrontendsRequest = {
   /**
    * Zone to target. If none is passed will use default zone from the config.
@@ -3658,6 +3728,22 @@ export type ZonedApiMigrateLbRequest = {
    * Load Balancer type to migrate to (use the List all Load Balancer offer types endpoint to get a list of available offer types).
    */
   type: string
+}
+
+
+export type ZonedApiMoveIpamRegionalIPRequest = {
+  /**
+   * Zone to target. If none is passed will use default zone from the config.
+   */
+  zone?: ScwZone | null
+  /**
+   * Load Balancer ID.
+   */
+  lbId: string
+  /**
+   * Ipam ID.
+   */
+  ipamId: string
 }
 
 
