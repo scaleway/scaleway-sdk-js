@@ -3661,6 +3661,22 @@ export type ZonedApiMigrateLbRequest = {
 }
 
 
+export type ZonedApiMoveIpamRegionalIPRequest = {
+  /**
+   * Zone to target. If none is passed will use default zone from the config.
+   */
+  zone?: ScwZone | null
+  /**
+   * Load Balancer ID.
+   */
+  lbId: string
+  /**
+   * Ipam ID.
+   */
+  ipamId: string
+}
+
+
 export type ZonedApiReleaseIpRequest = {
   /**
    * Zone to target. If none is passed will use default zone from the config.
