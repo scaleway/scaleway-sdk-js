@@ -5,6 +5,7 @@ import type {
   DomainAvailabilityStatus,
   DomainStatus,
   HostingStatus,
+  ProgressStatus,
 } from './types.gen.js'
 
 
@@ -30,5 +31,11 @@ export const HOSTING_TRANSIENT_STATUSES: HostingStatus[] = [
   'migrating',
   'updating',
   'payment_pending',
+]
+
+/** Lists transient statutes of the enum {@link ProgressStatus}. */
+export const PROGRESS_TRANSIENT_STATUSES: ProgressStatus[] = [
+  'pending',
+  'processing',
 ]
 
