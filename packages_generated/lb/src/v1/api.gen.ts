@@ -36,6 +36,7 @@ import {
   unmarshalListBackendStatsResponse,
   unmarshalListBackendsResponse,
   unmarshalListCertificatesResponse,
+  unmarshalListFailoverGroupsResponse,
   unmarshalListFrontendsResponse,
   unmarshalListIpsResponse,
   unmarshalListLbPrivateNetworksResponse,
@@ -73,6 +74,7 @@ import {
   marshalZonedApiCreateSubscriberRequest,
   marshalZonedApiDetachPrivateNetworkRequest,
   marshalZonedApiMigrateLbRequest,
+  marshalZonedApiMoveIpamRegionalIPRequest,
   marshalZonedApiRemoveBackendServersRequest,
   marshalZonedApiSetAclsRequest,
   marshalZonedApiSetBackendServersRequest,
@@ -132,6 +134,7 @@ import type {
   ListBackendsResponse,
   ListCertificatesRequest,
   ListCertificatesResponse,
+  ListFailoverGroupsResponse,
   ListFrontendsRequest,
   ListFrontendsResponse,
   ListIPsRequest,
@@ -197,6 +200,7 @@ import type {
   ZonedApiListBackendStatsRequest,
   ZonedApiListBackendsRequest,
   ZonedApiListCertificatesRequest,
+  ZonedApiListFailoverGroupsRequest,
   ZonedApiListFrontendsRequest,
   ZonedApiListIPsRequest,
   ZonedApiListLbPrivateNetworksRequest,
@@ -205,6 +209,7 @@ import type {
   ZonedApiListRoutesRequest,
   ZonedApiListSubscriberRequest,
   ZonedApiMigrateLbRequest,
+  ZonedApiMoveIpamRegionalIPRequest,
   ZonedApiReleaseIpRequest,
   ZonedApiRemoveBackendServersRequest,
   ZonedApiSetAclsRequest,
@@ -399,7 +404,7 @@ export class ZonedAPI extends ParentAPI {
 
   
   /**
-   * Attach a public IPAM IP address to a Load Balancer. Attach one or several public IPAM IP addresses to a given Load Balancer, specified by its Load Balancer ID. The attached IPAM IP addresses are used for the public traffic of the Load Balancer.
+   * Attach a public IPAM IP address to a Load Balancer. Attach one or several public IPAM IP addresses to a given Load Balancer, specified by its Load Balancer ID. The attached IPAM IP addresses are used for the public traffic of the Load Balancer. Note that you can attach the same regional IP to several LBs (max. 1 per zone) for cross-zone fail-over.
    *
    * @param request - The request {@link ZonedApiAttachIpamIPRequest}
    * @returns A Promise of Lb
@@ -540,6 +545,48 @@ export class ZonedAPI extends ParentAPI {
       },
       unmarshalIpamIP,
     )
+
+  
+  moveIpamRegionalIP = (request: Readonly<ZonedApiMoveIpamRegionalIPRequest>, options?: RequestOptions) =>
+    this.client.fetch<void>(
+      {
+        body: JSON.stringify(
+          marshalZonedApiMoveIpamRegionalIPRequest(request, this.client.settings),
+        ),
+        headers: { ...jsonContentHeaders, ...options?.headers },
+        method: 'POST',
+        path: `/lb/v1/zones/${validatePathParam('zone', request.zone ?? this.client.settings.defaultZone)}/lbs/${validatePathParam('lbId', request.lbId)}/move-ipam`,
+        signal: options?.signal,
+      },
+    )
+
+  
+  protected pageOfListFailoverGroups = (request: Readonly<ZonedApiListFailoverGroupsRequest> = {}, options?: RequestOptions) =>
+    this.client.fetch<ListFailoverGroupsResponse>(
+      {
+        method: 'GET',
+        path: `/lb/v1/zones/${validatePathParam('zone', request.zone ?? this.client.settings.defaultZone)}/failover-groups`,
+        urlParams: urlParams(
+          ['ipam_id', request.ipamId],
+          ['lb_id', request.lbId],
+          ['order_by', request.orderBy],
+          ['page', request.page],
+          ['page_size', request.pageSize ?? this.client.settings.defaultPageSize],
+          ['project_id', request.projectId ?? this.client.settings.defaultProjectId],
+        ),
+        signal: options?.signal,
+      },
+      unmarshalListFailoverGroupsResponse,
+    )
+  
+  /**
+   * List LBs failover groups. List failover groups for Load Balancers which share regional IPAM IP addresses.
+   *
+   * @param request - The request {@link ZonedApiListFailoverGroupsRequest}
+   * @returns A Promise of ListFailoverGroupsResponse
+   */
+  listFailoverGroups = (request: Readonly<ZonedApiListFailoverGroupsRequest> = {}, options?: RequestOptions) =>
+    enrichForPagination('failoverGroups', this.pageOfListFailoverGroups, request, options)
 
   
   protected pageOfListBackends = (request: Readonly<ZonedApiListBackendsRequest>, options?: RequestOptions) =>
