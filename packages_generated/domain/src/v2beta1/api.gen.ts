@@ -11,7 +11,7 @@ import {
   toApiLocality,
 } from '@scaleway/sdk-client'
 import type { Zone as ScwZone, Region as ScwRegion, ServiceInfo, WaitForOptions, ApiLocality, RequestOptions,} from '@scaleway/sdk-client'
-import {DNS_ZONE_TRANSIENT_STATUSES as DNS_ZONE_TRANSIENT_STATUSES_DOMAIN,DOMAIN_FEATURE_TRANSIENT_STATUSES as DOMAIN_FEATURE_TRANSIENT_STATUSES_DOMAIN,DOMAIN_REGISTRATION_STATUS_TRANSFER_TRANSIENT_STATUSES as DOMAIN_REGISTRATION_STATUS_TRANSFER_TRANSIENT_STATUSES_DOMAIN,DOMAIN_TRANSIENT_STATUSES as DOMAIN_TRANSIENT_STATUSES_DOMAIN,HOST_TRANSIENT_STATUSES as HOST_TRANSIENT_STATUSES_DOMAIN,SSL_CERTIFICATE_TRANSIENT_STATUSES as SSL_CERTIFICATE_TRANSIENT_STATUSES_DOMAIN,TASK_TRANSIENT_STATUSES as TASK_TRANSIENT_STATUSES_DOMAIN,} from './content.gen.js'
+import {CONTACT_TRANSIENT_STATUSES as CONTACT_TRANSIENT_STATUSES_DOMAIN,DNS_ZONE_TRANSIENT_STATUSES as DNS_ZONE_TRANSIENT_STATUSES_DOMAIN,DOMAIN_FEATURE_TRANSIENT_STATUSES as DOMAIN_FEATURE_TRANSIENT_STATUSES_DOMAIN,DOMAIN_REGISTRATION_STATUS_TRANSFER_TRANSIENT_STATUSES as DOMAIN_REGISTRATION_STATUS_TRANSFER_TRANSIENT_STATUSES_DOMAIN,DOMAIN_TRANSIENT_STATUSES as DOMAIN_TRANSIENT_STATUSES_DOMAIN,HOST_TRANSIENT_STATUSES as HOST_TRANSIENT_STATUSES_DOMAIN,INBOUND_TRANSFER_TRANSIENT_STATUSES as INBOUND_TRANSFER_TRANSIENT_STATUSES_DOMAIN,SSL_CERTIFICATE_TRANSIENT_STATUSES as SSL_CERTIFICATE_TRANSIENT_STATUSES_DOMAIN,TASK_TRANSIENT_STATUSES as TASK_TRANSIENT_STATUSES_DOMAIN,} from './content.gen.js'
 import {
   unmarshalCheckContactsCompatibilityResponse,
   unmarshalClearDNSZoneRecordsResponse,
@@ -1004,6 +1004,24 @@ You can filter the list by domain name.
         signal: options?.signal,
       },
       unmarshalContact,
+    )
+  
+  /**
+   * Waits for {@link Contact} to be in a final state.
+   *
+   * @param request - The request {@link RegistrarApiGetContactRequest}
+   * @param options - The waiting options
+   * @returns A Promise of Contact
+   */
+  waitForContact = (
+    request: Readonly<RegistrarApiGetContactRequest>,
+    options?: Readonly<WaitForOptions<Contact>>,
+  ) =>
+    waitForResource(
+      options?.stop ?? (res => Promise.resolve(!CONTACT_TRANSIENT_STATUSES_DOMAIN.includes(res.status))),
+      this.getContact,
+      request,
+      options,
     )
 
   

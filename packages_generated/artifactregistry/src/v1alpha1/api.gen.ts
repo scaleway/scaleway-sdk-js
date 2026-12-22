@@ -442,7 +442,7 @@ export class API extends ParentAPI {
         method: 'DELETE',
         path: `/artifact-registry/v1alpha1/regions/${validatePathParam('region', request.region ?? this.client.settings.defaultRegion)}/artifacts`,
         urlParams: urlParams(
-          ['artifact_id', request.artifactId],
+          ['artifact_ids', request.artifactIds],
         ),
         signal: options?.signal,
       },
