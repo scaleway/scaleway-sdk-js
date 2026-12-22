@@ -267,6 +267,7 @@ export interface ScimToken {
   scimId: string
   createdAt?: Date | null
   expiresAt?: Date | null
+  srn: string
 }
 
 
@@ -2283,6 +2284,10 @@ export interface Saml {
 
 
 export interface Scim {
+  /**
+   * SRN of the SCIM configuration.
+   */
+  srn: string
   /**
    * ID of the SCIM configuration.
    */

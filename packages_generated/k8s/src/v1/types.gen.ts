@@ -1085,11 +1085,11 @@ export interface UpdateClusterRequestOpenIDConnectConfig {
 
 export interface UpdatePoolRequestUpgradePolicy {
   /**
-   * New maximum number of nodes that can be `upgrading` at the same time.
+   * The maximum number of nodes that can be `upgrading` at the same time.
    */
   maxUnavailable?: number | null
   /**
-   * New maximum number of nodes to be created during the upgrade.
+   * The maximum number of nodes to be created during the upgrade, e.g. the pool will scale up to reach `size`+`max_surge` before downscaling to `size` after node upgrades.
    */
   maxSurge?: number | null
 }

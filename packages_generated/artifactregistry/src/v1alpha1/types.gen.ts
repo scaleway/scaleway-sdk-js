@@ -328,7 +328,7 @@ export type DeleteArtifactsRequest = {
    * Region to target. If none is passed will use default region from the config.
    */
   region?: ScwRegion | null
-  artifactId?: string[] | null
+  artifactIds?: string[] | null
 }
 
 
