@@ -11,7 +11,7 @@ import {
   toApiLocality,
 } from '@scaleway/sdk-client'
 import type { Zone as ScwZone, Region as ScwRegion, ServiceInfo, WaitForOptions, ApiLocality, RequestOptions,} from '@scaleway/sdk-client'
-import {BACKUP_TRANSIENT_STATUSES as BACKUP_TRANSIENT_STATUSES_WEBHOSTING,DOMAIN_AVAILABILITY_TRANSIENT_STATUSES as DOMAIN_AVAILABILITY_TRANSIENT_STATUSES_WEBHOSTING,DOMAIN_TRANSIENT_STATUSES as DOMAIN_TRANSIENT_STATUSES_WEBHOSTING,HOSTING_TRANSIENT_STATUSES as HOSTING_TRANSIENT_STATUSES_WEBHOSTING,} from './content.gen.js'
+import {BACKUP_TRANSIENT_STATUSES as BACKUP_TRANSIENT_STATUSES_WEBHOSTING,DOMAIN_AVAILABILITY_TRANSIENT_STATUSES as DOMAIN_AVAILABILITY_TRANSIENT_STATUSES_WEBHOSTING,DOMAIN_TRANSIENT_STATUSES as DOMAIN_TRANSIENT_STATUSES_WEBHOSTING,HOSTING_TRANSIENT_STATUSES as HOSTING_TRANSIENT_STATUSES_WEBHOSTING,PROGRESS_TRANSIENT_STATUSES as PROGRESS_TRANSIENT_STATUSES_WEBHOSTING,} from './content.gen.js'
 import {
   unmarshalBackup,
   marshalBackupApiRestoreBackupItemsRequest,
@@ -311,6 +311,24 @@ export class BackupAPI extends ParentAPI {
         signal: options?.signal,
       },
       unmarshalProgress,
+    )
+  
+  /**
+   * Waits for {@link Progress} to be in a final state.
+   *
+   * @param request - The request {@link BackupApiGetProgressRequest}
+   * @param options - The waiting options
+   * @returns A Promise of Progress
+   */
+  waitForProgress = (
+    request: Readonly<BackupApiGetProgressRequest>,
+    options?: Readonly<WaitForOptions<Progress>>,
+  ) =>
+    waitForResource(
+      options?.stop ?? (res => Promise.resolve(!PROGRESS_TRANSIENT_STATUSES_WEBHOSTING.includes(res.status))),
+      this.getProgress,
+      request,
+      options,
     )
 
   

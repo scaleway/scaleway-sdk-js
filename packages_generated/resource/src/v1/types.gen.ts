@@ -20,6 +20,7 @@ export type ResourceType =
   | 'iam_log'
   | 'iam_saml'
   | 'iam_saml_certificate'
+  | 'iam_scim'
   | 'secret_manager_secret'
   | 'secret_manager_secret_version'
   | 'key_manager_key'
