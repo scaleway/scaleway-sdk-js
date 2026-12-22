@@ -181,6 +181,7 @@ export const queriesMetadata = {
           paginationType: 'none',
           isPrivate: false,
           description: '"',
+          hasWaiter: true,
         },
         {
           methodName: 'listDomains',
