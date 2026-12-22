@@ -814,6 +814,7 @@ export const unmarshalScim = (data: unknown): Scim => {
   return {
     createdAt: unmarshalDate(data.created_at) ?? null,
     id: data.id,
+    srn: data.srn,
   } as Scim
 }
 

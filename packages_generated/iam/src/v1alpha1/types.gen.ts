@@ -2284,6 +2284,10 @@ export interface Saml {
 
 export interface Scim {
   /**
+   * SRN of the SCIM configuration.
+   */
+  srn: string
+  /**
    * ID of the SCIM configuration.
    */
   id: string
