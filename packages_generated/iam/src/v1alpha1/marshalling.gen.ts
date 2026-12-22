@@ -120,6 +120,7 @@ export const unmarshalScimToken = (data: unknown): ScimToken => {
     expiresAt: unmarshalDate(data.expires_at) ?? null,
     id: data.id,
     scimId: data.scim_id,
+    srn: data.srn,
   } as ScimToken
 }
 
@@ -814,6 +815,7 @@ export const unmarshalScim = (data: unknown): Scim => {
   return {
     createdAt: unmarshalDate(data.created_at) ?? null,
     id: data.id,
+    srn: data.srn,
   } as Scim
 }
 
