@@ -15,6 +15,7 @@ import type {
   ListAclRequestOrderBy,
   ListBackendsRequestOrderBy,
   ListCertificatesRequestOrderBy,
+  ListFailoverGroupsRequestOrderBy,
   ListFrontendsRequestOrderBy,
   ListIpsRequestIpType,
   ListLbsRequestOrderBy,
@@ -146,6 +147,12 @@ export const LIST_CERTIFICATES_REQUEST_ORDER_BIES: ListCertificatesRequestOrderB
   'created_at_desc',
   'name_asc',
   'name_desc',
+]
+
+/** Lists all values of the enum {@link ListFailoverGroupsRequestOrderBy}. */
+export const LIST_FAILOVER_GROUPS_REQUEST_ORDER_BIES: ListFailoverGroupsRequestOrderBy[] = [
+  'created_at_asc',
+  'created_at_desc',
 ]
 
 /** Lists all values of the enum {@link ListFrontendsRequestOrderBy}. */
