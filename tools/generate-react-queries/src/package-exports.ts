@@ -70,22 +70,14 @@ export function updatePackageJsonExports(config: ReactQueriesConfig): void {
     keySuffix: '/custom',
   })
 
-  const otherStaticExport: Record<string, ExportEntry> = {
-    './mocks/*': {
-      default: './mocks/*/index.ts',
-      types: './mocks/*/index.ts',
-    },
-  }
-
   const packageJsonPath = path.resolve('package.json')
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- parsing untyped JSON package.json
   const packageJson: PackageJson = JSON.parse(readFileSync(packageJsonPath, 'utf8')) as PackageJson
 
+  // Rebuilt from the directories on disk, so a removed namespace also loses its export
   packageJson.exports = {
-    ...packageJson.exports,
     ...customExportsConfig,
     ...generatedExportsConfig,
-    ...otherStaticExport,
   }
 
   writeFileSync(packageJsonPath, `${JSON.stringify(packageJson, null, 2)}\n`)
