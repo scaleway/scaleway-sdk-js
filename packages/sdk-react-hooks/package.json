@@ -20,6 +20,10 @@
       "default": "./dist/queries/accountv3/generated/index.js",
       "types": "./dist/queries/accountv3/generated/index.d.ts"
     },
+    "./annotationsv1": {
+      "default": "./dist/queries/annotationsv1/generated/index.js",
+      "types": "./dist/queries/annotationsv1/generated/index.d.ts"
+    },
     "./applesiliconv1alpha1": {
       "default": "./dist/queries/applesiliconv1alpha1/generated/index.js",
       "types": "./dist/queries/applesiliconv1alpha1/generated/index.d.ts"
@@ -28,9 +32,9 @@
       "default": "./dist/queries/audittrailv1alpha1/generated/index.js",
       "types": "./dist/queries/audittrailv1alpha1/generated/index.d.ts"
     },
-    "./autoscalingv1alpha1": {
-      "default": "./dist/queries/autoscalingv1alpha1/generated/index.js",
-      "types": "./dist/queries/autoscalingv1alpha1/generated/index.d.ts"
+    "./autoscalingv1alpha2": {
+      "default": "./dist/queries/autoscalingv1alpha2/generated/index.js",
+      "types": "./dist/queries/autoscalingv1alpha2/generated/index.d.ts"
     },
     "./baremetalv1": {
       "default": "./dist/queries/baremetalv1/generated/index.js",
@@ -39,6 +43,10 @@
     "./baremetalv3": {
       "default": "./dist/queries/baremetalv3/generated/index.js",
       "types": "./dist/queries/baremetalv3/generated/index.d.ts"
+    },
+    "./billingv2": {
+      "default": "./dist/queries/billingv2/generated/index.js",
+      "types": "./dist/queries/billingv2/generated/index.d.ts"
     },
     "./billingv2beta1": {
       "default": "./dist/queries/billingv2beta1/generated/index.js",
@@ -55,6 +63,10 @@
     "./cockpitv1": {
       "default": "./dist/queries/cockpitv1/generated/index.js",
       "types": "./dist/queries/cockpitv1/generated/index.d.ts"
+    },
+    "./containerv1": {
+      "default": "./dist/queries/containerv1/generated/index.js",
+      "types": "./dist/queries/containerv1/generated/index.d.ts"
     },
     "./containerv1beta1": {
       "default": "./dist/queries/containerv1beta1/generated/index.js",
@@ -104,13 +116,13 @@
       "default": "./dist/queries/inferencev1/generated/index.js",
       "types": "./dist/queries/inferencev1/generated/index.d.ts"
     },
-    "./inferencev1beta1": {
-      "default": "./dist/queries/inferencev1beta1/generated/index.js",
-      "types": "./dist/queries/inferencev1beta1/generated/index.d.ts"
-    },
     "./instancev1": {
       "default": "./dist/queries/instancev1/generated/index.js",
       "types": "./dist/queries/instancev1/generated/index.d.ts"
+    },
+    "./instancev2alpha1": {
+      "default": "./dist/queries/instancev2alpha1/generated/index.js",
+      "types": "./dist/queries/instancev2alpha1/generated/index.d.ts"
     },
     "./interlinkv1beta1": {
       "default": "./dist/queries/interlinkv1beta1/generated/index.js",
@@ -208,10 +220,6 @@
       "default": "./dist/queries/temv1alpha1/generated/index.js",
       "types": "./dist/queries/temv1alpha1/generated/index.d.ts"
     },
-    "./vpcgwv1": {
-      "default": "./dist/queries/vpcgwv1/generated/index.js",
-      "types": "./dist/queries/vpcgwv1/generated/index.d.ts"
-    },
     "./vpcgwv2": {
       "default": "./dist/queries/vpcgwv2/generated/index.js",
       "types": "./dist/queries/vpcgwv2/generated/index.d.ts"
@@ -223,42 +231,6 @@
     "./webhostingv1": {
       "default": "./dist/queries/webhostingv1/generated/index.js",
       "types": "./dist/queries/webhostingv1/generated/index.d.ts"
-    },
-    "./mocks*": {
-      "default": "./mocks/*/index.ts",
-      "types": "./mocks/*/index.ts"
-    },
-    "./test/custom": {
-      "default": "./dist/queries/test/custom/index.js",
-      "types": "./dist/queries/test/custom/index.d.ts"
-    },
-    "./mailboxv1alpha1": {
-      "default": "./dist/queries/mailboxv1alpha1/generated/index.js",
-      "types": "./dist/queries/mailboxv1alpha1/generated/index.d.ts"
-    },
-    "./containerv1": {
-      "default": "./dist/queries/containerv1/generated/index.js",
-      "types": "./dist/queries/containerv1/generated/index.d.ts"
-    },
-    "./billingv2": {
-      "default": "./dist/queries/billingv2/generated/index.js",
-      "types": "./dist/queries/billingv2/generated/index.d.ts"
-    },
-    "./instancev2alpha1": {
-      "default": "./dist/queries/instancev2alpha1/generated/index.js",
-      "types": "./dist/queries/instancev2alpha1/generated/index.d.ts"
-    },
-    "./annotationsv1": {
-      "default": "./dist/queries/annotationsv1/generated/index.js",
-      "types": "./dist/queries/annotationsv1/generated/index.d.ts"
-    },
-    "./autoscalingv1alpha2": {
-      "default": "./dist/queries/autoscalingv1alpha2/generated/index.js",
-      "types": "./dist/queries/autoscalingv1alpha2/generated/index.d.ts"
-    },
-    "./mocks/*": {
-      "default": "./mocks/*/index.ts",
-      "types": "./mocks/*/index.ts"
     }
   },
   "scripts": {
