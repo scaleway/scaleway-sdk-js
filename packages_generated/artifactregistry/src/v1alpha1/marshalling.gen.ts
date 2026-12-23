@@ -51,7 +51,7 @@ export const unmarshalNamespace = (data: unknown): Namespace => {
     createdAt: unmarshalDate(data.created_at) ?? null,
     description: data.description,
     id: data.id,
-    kmsKeyId: data.kms_key_id,
+    kmsKeyId: data.kms_key_id ?? null,
     name: data.name,
     region: data.region,
     registryId: data.registry_id,
@@ -71,7 +71,7 @@ export const unmarshalRegistry = (data: unknown): Registry => {
 
   return {
     createdAt: unmarshalDate(data.created_at) ?? null,
-    defaultKmsKeyId: data.default_kms_key_id,
+    defaultKmsKeyId: data.default_kms_key_id ?? null,
     description: data.description,
     hostname: data.hostname,
     id: data.id,
