@@ -318,6 +318,10 @@ export interface Ip {
    */
   ipamIpId?: string | null
   /**
+   * The SRN of the IPAM IP address associated with the flexible IP.
+   */
+  ipamIpSrn?: string | null
+  /**
    * @deprecated The region the IP address is in.
    */
   region?: ScwRegion | null
@@ -341,6 +345,10 @@ export interface IpamIP {
    * Actual IP address.
    */
   ipAddress: string
+  /**
+   * The SRN of the IPAM IP.
+   */
+  ipSrn: string
 }
 
 
@@ -1042,6 +1050,10 @@ export interface PrivateNetwork {
    * Private Network ID.
    */
   privateNetworkId: string
+  /**
+   * The SRN of the Private Network.
+   */
+  privateNetworkSrn: string
   /**
    * Status of Private Network connection.
    */
@@ -3731,7 +3743,7 @@ export type ZonedApiMigrateLbRequest = {
 }
 
 
-export type ZonedApiMoveIpamRegionalIPRequest = {
+export type ZonedApiMoveRegionalIpamIPRequest = {
   /**
    * Zone to target. If none is passed will use default zone from the config.
    */
