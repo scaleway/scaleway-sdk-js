@@ -19,6 +19,7 @@ import type {
   SecurityGroupRuleDirection,
   SecurityGroupRuleProtocol,
   ServerArchitecture,
+  ServerCDROMOption,
   ServerFilesystemStatus,
   ServerIPStatus,
   ServerPrivateNetworkInterfaceStatus,
@@ -175,6 +176,14 @@ export const SERVER_ARCHITECTURES: ServerArchitecture[] = [
   'unknown_architecture',
   'x86_64',
   'aarch64',
+]
+
+/** Lists all values of the enum {@link ServerCDROMOption}. */
+export const SERVER_CDROM_OPTIONS: ServerCDROMOption[] = [
+  'unknown_cdrom_option',
+  'default',
+  'enabled',
+  'disabled',
 ]
 
 /** Lists all values of the enum {@link ServerFilesystemStatus}. */

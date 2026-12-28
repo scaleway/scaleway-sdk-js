@@ -111,6 +111,7 @@ export type {
   SecurityGroupSummary,
   Server,
   ServerArchitecture,
+  ServerCDROMOption,
   ServerFilesystem,
   ServerFilesystemStatus,
   ServerIP,

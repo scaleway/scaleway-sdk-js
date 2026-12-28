@@ -127,7 +127,7 @@ export interface Namespace {
   /**
    * The KMS Key ID used to encrypt the data.
    */
-  kmsKeyId: string
+  kmsKeyId?: string | null
   /**
    * Region.
    */
@@ -175,7 +175,7 @@ export interface Registry {
   /**
    * The KMS Key ID used by the namespaces to encrypt the data.
    */
-  defaultKmsKeyId: string
+  defaultKmsKeyId?: string | null
   /**
    * The hostname of the registry.
    */
