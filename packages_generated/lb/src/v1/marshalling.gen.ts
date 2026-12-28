@@ -88,7 +88,7 @@ import type {
   ZonedApiCreateSubscriberRequest,
   ZonedApiDetachPrivateNetworkRequest,
   ZonedApiMigrateLbRequest,
-  ZonedApiMoveIpamRegionalIPRequest,
+  ZonedApiMoveRegionalIpamIPRequest,
   ZonedApiRemoveBackendServersRequest,
   AclSpec,
   ZonedApiSetAclsRequest,
@@ -116,6 +116,7 @@ export const unmarshalIp = (data: unknown): Ip => {
     id: data.id,
     ipAddress: data.ip_address,
     ipamIpId: data.ipam_ip_id ?? null,
+    ipamIpSrn: data.ipam_ip_srn ?? null,
     lbId: data.lb_id ?? null,
     organizationId: data.organization_id,
     projectId: data.project_id,
@@ -137,6 +138,7 @@ export const unmarshalIpamIP = (data: unknown): IpamIP => {
   return {
     id: data.id,
     ipAddress: data.ip_address,
+    ipSrn: data.ip_srn,
   } as IpamIP
 }
 
@@ -550,6 +552,7 @@ export const unmarshalPrivateNetwork = (data: unknown): PrivateNetwork => {
     ipamIds: data.ipam_ids,
     lb: data.lb ? unmarshalLb(data.lb) : null,
     privateNetworkId: data.private_network_id,
+    privateNetworkSrn: data.private_network_srn,
     staticConfig: data.static_config ? unmarshalPrivateNetworkStaticConfig(data.static_config) : null,
     status: data.status,
     updatedAt: unmarshalDate(data.updated_at) ?? null,
@@ -1568,8 +1571,8 @@ export const marshalZonedApiMigrateLbRequest = (
   type: request.type,
 })
 
-export const marshalZonedApiMoveIpamRegionalIPRequest = (
-  request: ZonedApiMoveIpamRegionalIPRequest,
+export const marshalZonedApiMoveRegionalIpamIPRequest = (
+  request: ZonedApiMoveRegionalIpamIPRequest,
   defaults: DefaultValues,
 ): Record<string, unknown> => ({
   ipam_id: request.ipamId,
