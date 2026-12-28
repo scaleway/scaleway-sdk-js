@@ -3731,7 +3731,7 @@ export type ZonedApiMigrateLbRequest = {
 }
 
 
-export type ZonedApiMoveIpamRegionalIPRequest = {
+export type ZonedApiMoveRegionalIpamIPRequest = {
   /**
    * Zone to target. If none is passed will use default zone from the config.
    */
