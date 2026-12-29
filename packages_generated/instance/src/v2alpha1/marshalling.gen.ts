@@ -867,6 +867,7 @@ export const unmarshalServer = (data: unknown): Server => {
   return {
     architecture: data.architecture,
     bootVolumeId: data.boot_volume_id ?? null,
+    cdromOption: data.cdrom_option,
     createdAt: unmarshalDate(data.created_at) ?? null,
     dedicatedPoolId: data.dedicated_pool_id ?? null,
     filesystems: unmarshalArrayOfObject(data.filesystems, unmarshalServerFilesystem),
@@ -930,6 +931,7 @@ export const unmarshalTemplate = (data: unknown): Template => {
   }
 
   return {
+    cdromOption: data.cdrom_option,
     createdAt: unmarshalDate(data.created_at) ?? null,
     filesystemIds: data.filesystem_ids,
     id: data.id,
@@ -1139,6 +1141,7 @@ export const marshalCreateServerRequest = (
   request: CreateServerRequest,
   defaults: DefaultValues,
 ): Record<string, unknown> => ({
+  cdrom_option: request.cdromOption,
   dedicated_pool_id: request.dedicatedPoolId,
   name: request.name,
   placement_group_id: request.placementGroupId,
@@ -1181,6 +1184,7 @@ export const marshalCreateTemplateRequest = (
   request: CreateTemplateRequest,
   defaults: DefaultValues,
 ): Record<string, unknown> => ({
+  cdrom_option: request.cdromOption,
   filesystem_ids: request.filesystemIds,
   name: request.name,
   placement_group_id: request.placementGroupId,
@@ -1369,6 +1373,7 @@ export const marshalUpdateServerRequest = (
   defaults: DefaultValues,
 ): Record<string, unknown> => ({
   boot_volume_id: request.bootVolumeId,
+  cdrom_option: request.cdromOption,
   dedicated_pool_id: request.dedicatedPoolId,
   name: request.name,
   placement_group_id: request.placementGroupId,
@@ -1398,6 +1403,7 @@ export const marshalUpdateTemplateRequest = (
   request: UpdateTemplateRequest,
   defaults: DefaultValues,
 ): Record<string, unknown> => ({
+  cdrom_option: request.cdromOption,
   filesystem_ids: request.filesystemIds,
   name: request.name,
   placement_group_id: request.placementGroupId,
