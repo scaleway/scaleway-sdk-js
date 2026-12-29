@@ -19,7 +19,7 @@ export const CreateArtifactTagRequest = {
 export const CreateNamespaceRequest = {
   description: {
     maxLength: 500,
-    pattern: /^[\P{Cc}\r\n\t]*$/,
+    pattern: /^([^\x00-\x1F\x7F-\x9F]|[\r\n\t])*$/,
   },
   name: {
     maxLength: 100,
@@ -30,12 +30,12 @@ export const CreateNamespaceRequest = {
 export const CreateRegistryRequest = {
   description: {
     maxLength: 500,
-    pattern: /^[\P{Cc}\r\n\t]*$/,
+    pattern: /^([^\x00-\x1F\x7F-\x9F]|[\r\n\t])*$/,
   },
   name: {
     maxLength: 100,
     minLength: 1,
-    pattern: /^[^\p{Cc}]+$/,
+    pattern: /^[^\x00-\x1F\x7F-\x9F]+$/,
   },
 }
 
@@ -68,7 +68,7 @@ export const ListNamespacesRequest = {
 export const ListRegistriesRequest = {
   name: {
     maxLength: 100,
-    pattern: /^[^\p{Cc}]*$/,
+    pattern: /^[^\x00-\x1F\x7F-\x9F]*$/,
   },
   page: {
     greaterThanOrEqual: 1,
@@ -104,13 +104,13 @@ export const Repository = {
 export const UpdateNamespaceRequest = {
   description: {
     maxLength: 500,
-    pattern: /^[\P{Cc}\r\n\t]*$/,
+    pattern: /^([^\x00-\x1F\x7F-\x9F]|[\r\n\t])*$/,
   },
 }
 
 export const UpdateRegistryRequest = {
   description: {
     maxLength: 500,
-    pattern: /^[\P{Cc}\r\n\t]*$/,
+    pattern: /^([^\x00-\x1F\x7F-\x9F]|[\r\n\t])*$/,
   },
 }

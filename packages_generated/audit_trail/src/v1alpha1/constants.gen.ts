@@ -309,6 +309,7 @@ export const RESOURCE_TYPES: ResourceType[] = [
   'serverless_jobs_secret',
   'serverless_jobs_trigger',
   'kafka_cluster',
+  'account_folder',
 ]
 
 /** Lists all values of the enum {@link RunStatus}. */
