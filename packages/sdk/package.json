@@ -24,11 +24,10 @@
     "build": "tsdown --config tsdown.config.ts"
   },
   "dependencies": {
-    "@scaleway-internal/sdk-artifactregistry": "workspace:*",
-    "@scaleway-internal/sdk-resource": "workspace:*",
     "@scaleway/sdk-account": "workspace:*",
     "@scaleway/sdk-annotations": "workspace:*",
     "@scaleway/sdk-applesilicon": "workspace:*",
+    "@scaleway/sdk-artifactregistry": "workspace:*",
     "@scaleway/sdk-audit-trail": "workspace:*",
     "@scaleway/sdk-autoscaling": "workspace:*",
     "@scaleway/sdk-baremetal": "workspace:*",
@@ -69,6 +68,7 @@
     "@scaleway/sdk-rdb": "workspace:*",
     "@scaleway/sdk-redis": "workspace:*",
     "@scaleway/sdk-registry": "workspace:*",
+    "@scaleway/sdk-resource": "workspace:*",
     "@scaleway/sdk-s2s-vpn": "workspace:*",
     "@scaleway/sdk-search": "workspace:*",
     "@scaleway/sdk-searchdb": "workspace:*",

@@ -38,6 +38,7 @@
   },
   "dependencies": {
     "@scaleway/random-name": "catalog:",
+    "@scaleway/sdk-resource": "workspace:*",
     "@scaleway/sdk-std": "workspace:*"
   },
   "devDependencies": {

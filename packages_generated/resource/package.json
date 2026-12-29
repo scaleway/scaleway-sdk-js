@@ -1,5 +1,5 @@
 {
-  "name": "@scaleway-internal/sdk-resource",
+  "name": "@scaleway/sdk-resource",
   "version": "1.0.0",
   "description": "Scaleway SDK resource",
   "repository": {

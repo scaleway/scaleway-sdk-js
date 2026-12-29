@@ -1,4 +1,4 @@
-# @scaleway-internal/generate-packages
+# @scaleway/generate-packages
 
 CLI tool to generate and synchronize package configuration across a monorepo of generated SDK packages.
 

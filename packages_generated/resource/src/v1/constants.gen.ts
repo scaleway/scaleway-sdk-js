@@ -92,6 +92,7 @@ export const RESOURCE_TYPES: ResourceType[] = [
   'account_mailing_list_subscription',
   'account_phone_validation',
   'account_mfa',
+  'account_contract_signature',
   'apple_silicon_server',
   'apple_silicon_connectivity_diagnostic',
   'apple_silicon_runner',
