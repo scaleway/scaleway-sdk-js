@@ -61,6 +61,7 @@ export const unmarshalContractSignature = (data: unknown): ContractSignature => 
     id: data.id,
     organizationId: data.organization_id,
     signedAt: unmarshalDate(data.signed_at) ?? null,
+    srn: data.srn,
   } as ContractSignature
 }
 

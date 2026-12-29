@@ -110,6 +110,12 @@ export type ServerArchitecture =
   | 'x86_64'
   | 'aarch64'
 
+export type ServerCDROMOption =
+  | 'unknown_cdrom_option'
+  | 'default'
+  | 'enabled'
+  | 'disabled'
+
 export type ServerFilesystemStatus =
   | 'unknown_status'
   | 'attaching'
@@ -1472,6 +1478,10 @@ export type CreateServerRequest = {
    * Public network interface configuration.
    */
   publicNetworkInterface?: CreateServerRequestPublicNetworkInterface | null
+  /**
+   * The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+   */
+  cdromOption?: ServerCDROMOption | null
 }
 
 
@@ -1532,6 +1542,10 @@ export type CreateTemplateRequest = {
    * IAM ID of the SSH key used to encrypt the Windows `Administrator` password for RDP use.
    */
   windowsRdpSshKeyId?: string | null
+  /**
+   * The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+   */
+  cdromOption?: ServerCDROMOption | null
 }
 
 
@@ -2731,6 +2745,10 @@ export interface Server {
    * Maintenance information of this server, only available when there is a planned maintenance on this server.
    */
   maintenanceInfo?: ServerMaintenanceInfo | null
+  /**
+   * The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+   */
+  cdromOption: ServerCDROMOption
 }
 
 
@@ -2992,6 +3010,10 @@ export interface Template {
    */
   windowsRdpSshKeyId?: string | null
   /**
+   * The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+   */
+  cdromOption: ServerCDROMOption
+  /**
    * Zone in which the template is located.
    */
   zone: ScwZone
@@ -3199,6 +3221,10 @@ export type UpdateServerRequest = {
    * New public network interface configuration.
    */
   publicNetworkInterface?: UpdateServerRequestPublicNetworkInterface | null
+  /**
+   * The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+   */
+  cdromOption?: ServerCDROMOption | null
 }
 
 
@@ -3259,6 +3285,10 @@ export type UpdateTemplateRequest = {
    * New IAM ID of the SSH key used to encrypt the Windows `Administrator` password for RDP use.
    */
   windowsRdpSshKeyId?: string | null
+  /**
+   * The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+   */
+  cdromOption?: ServerCDROMOption | null
 }
 
 
