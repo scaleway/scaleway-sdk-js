@@ -235,6 +235,10 @@ export interface ContractSignature {
    * The contract signed.
    */
   contract?: Contract | null
+  /**
+   * The SRN of the contract signature.
+   */
+  srn: string
 }
 
 
