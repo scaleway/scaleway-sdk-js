@@ -15,6 +15,7 @@ import type {
   EnableCustomAlertRulesResponse,
   AccountContractSignatureInfoAccountContractInfo,
   AccountContractSignatureInfo,
+  AccountFolderInfo,
   AccountOrganizationInfo,
   AccountProjectInfo,
   AccountUserInfo,
@@ -286,6 +287,17 @@ const unmarshalAccountContractSignatureInfo = (data: unknown): AccountContractSi
     signedAt: unmarshalDate(data.signed_at) ?? null,
     signedByAccountRootUserId: data.signed_by_account_root_user_id,
   } as AccountContractSignatureInfo
+}
+
+const unmarshalAccountFolderInfo = (data: unknown): AccountFolderInfo => {
+  if (!isJSONObject(data)) {
+    throw new TypeError(
+      `Unmarshalling the type 'AccountFolderInfo' failed as data isn't a dictionary.`,
+    )
+  }
+
+  return {
+  } as AccountFolderInfo
 }
 
 const unmarshalAccountOrganizationInfo = (data: unknown): AccountOrganizationInfo => {
@@ -1121,6 +1133,7 @@ export const unmarshalResource = (data: unknown): Resource => {
 
   return {
     accountContractSignatureInfo: data.account_contract_signature_info ? unmarshalAccountContractSignatureInfo(data.account_contract_signature_info) : null,
+    accountFolderInfo: data.account_folder_info ? unmarshalAccountFolderInfo(data.account_folder_info) : null,
     accountOrganizationInfo: data.account_organization_info ? unmarshalAccountOrganizationInfo(data.account_organization_info) : null,
     accountProjectInfo: data.account_project_info ? unmarshalAccountProjectInfo(data.account_project_info) : null,
     accountUserInfo: data.account_user_info ? unmarshalAccountUserInfo(data.account_user_info) : null,

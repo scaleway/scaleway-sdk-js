@@ -9,6 +9,7 @@ export * from './marshalling.gen.js'
 export type {
   AccountContractSignatureInfo,
   AccountContractSignatureInfoAccountContractInfo,
+  AccountFolderInfo,
   AccountOrganizationInfo,
   AccountProjectInfo,
   AccountUserInfo,
