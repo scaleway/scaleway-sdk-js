@@ -136,7 +136,7 @@ export interface ContactPointEmail {
  */
 export interface DataSourceLogsLimits {
   /**
-   * Maximum number of bytes ingested per second.
+   * Ingestion rate limit in bytes per second. Value must be between 1000000 (1 MB/s) and 64000000 (64 MB/s). Defaults to 4194304 (about 4.19 MB/s) at creation.
    */
   ingestionRateLimitBytesPerSecond?: number | null
 }
@@ -147,11 +147,11 @@ export interface DataSourceLogsLimits {
  */
 export interface DataSourceMetricsLimits {
   /**
-   * Maximum number of samples ingested per second.
+   * Ingestion rate limit in samples per second. Value must be between 10000 and 1000000. Defaults to 25000 at creation.
    */
   ingestionRateLimitSamplesPerSecond?: number | null
   /**
-   * Maximum number of active series.
+   * Maximum number of active series. Value must be between 100000 and 10000000. Defaults to 1000000 at creation.
    */
   maxSeries?: number | null
 }
@@ -162,7 +162,7 @@ export interface DataSourceMetricsLimits {
  */
 export interface DataSourceTracesLimits {
   /**
-   * Maximum number of bytes ingested per second.
+   * Ingestion rate limit in bytes per second. Value must be between 1000000 (1 MB/s) and 64000000 (64 MB/s). Defaults to 15000000 (15 MB/s) at creation.
    */
   ingestionRateLimitBytesPerSecond?: number | null
 }
