@@ -283,12 +283,6 @@ importers:
 
   packages/sdk:
     dependencies:
-      '@scaleway-internal/sdk-artifactregistry':
-        specifier: workspace:*
-        version: link:../../packages_generated/artifactregistry
-      '@scaleway-internal/sdk-resource':
-        specifier: workspace:*
-        version: link:../../packages_generated/resource
       '@scaleway/sdk-account':
         specifier: workspace:*
         version: link:../../packages_generated/account
@@ -298,6 +292,9 @@ importers:
       '@scaleway/sdk-applesilicon':
         specifier: workspace:*
         version: link:../../packages_generated/applesilicon
+      '@scaleway/sdk-artifactregistry':
+        specifier: workspace:*
+        version: link:../../packages_generated/artifactregistry
       '@scaleway/sdk-audit-trail':
         specifier: workspace:*
         version: link:../../packages_generated/audit_trail
@@ -418,6 +415,9 @@ importers:
       '@scaleway/sdk-registry':
         specifier: workspace:*
         version: link:../../packages_generated/registry
+      '@scaleway/sdk-resource':
+        specifier: workspace:*
+        version: link:../../packages_generated/resource
       '@scaleway/sdk-s2s-vpn':
         specifier: workspace:*
         version: link:../../packages_generated/s2s_vpn
@@ -867,6 +867,9 @@ importers:
       '@scaleway/random-name':
         specifier: 'catalog:'
         version: 6.0.2
+      '@scaleway/sdk-resource':
+        specifier: workspace:*
+        version: link:../resource
       '@scaleway/sdk-std':
         specifier: workspace:*
         version: link:../std
