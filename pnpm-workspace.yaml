@@ -20,7 +20,7 @@ catalog:
   vite: 8.3.7
   vitest: 5.1.2
   tsdown: 0.23.13
-  '@types/react': 19.3.0
+  '@types/react': 19.3.4
   '@types/node': 26.6.5
   '@scaleway/random-name': 6.0.2
   '@scaleway/use-dataloader': 7.3.0
