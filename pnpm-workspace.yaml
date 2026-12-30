@@ -17,7 +17,7 @@ autoInstallPeers: true
 engineStrict: true
 
 catalog:
-  vite: 8.3.7
+  vite: 8.4.6
   vitest: 5.1.2
   tsdown: 0.23.13
   '@types/react': 19.3.0
