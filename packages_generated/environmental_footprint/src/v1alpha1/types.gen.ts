@@ -21,6 +21,7 @@ export type ProductCategory =
   | 'serverless_functions'
   | 'serverless_containers'
   | 'serverless_jobs'
+  | 'file_storage'
 
 export type ReportType =
   | 'unknown_report_type'
