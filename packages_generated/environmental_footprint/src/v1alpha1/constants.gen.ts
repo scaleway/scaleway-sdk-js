@@ -26,6 +26,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
   'serverless_functions',
   'serverless_containers',
   'serverless_jobs',
+  'file_storage',
 ]
 
 /** Lists all values of the enum {@link ReportType}. */
